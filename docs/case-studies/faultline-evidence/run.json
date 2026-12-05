@@ -1,0 +1,610 @@
+{
+  "source_sha": "f381f565984938e172ab0eb4465f6e6411bf1632",
+  "time_utc": "2026-12-02T13:39:27Z",
+  "evidence_level": "native JVM and disposable PostgreSQL integration, synthetic effects",
+  "runtime": {
+    "java": "openjdk 21.0.13.1 2026-11-17",
+    "postgresql": "16.2",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "6.18.64",
+    "architecture": "x86_64",
+    "reported_cpu": "AMD EPYC 9V74 80-Core Processor",
+    "python": "3.12.16"
+  },
+  "jar_sha256": "076901c634f3d92999c6f958eefcc32dc9e7270c76552e9237a4e1cec1ecffcf",
+  "input_sha256": {
+    "integration.json": "f693b6de720af15d22f31fdfbd91974db02318cbd655cdbc454a13ddf900274e",
+    "traces.json": "5b708a8e7db416ef38d91376c38c1557847ed16c74cdf5851d25baf39e0d093a",
+    "matched.json": "1303dc001cc3035db0168db7366272f4a67e5c3a2dc27fc34536461c16411e17"
+  },
+  "native_check_names": [
+    "health, OpenAPI and dashboard",
+    "24 concurrent submissions, key conflict, client scoping and repeat cancellation",
+    "request size, schemas, strict JSON, local host and origin guards",
+    "ten contending claims, expired heartbeat, stale publish/ack and six concurrent delivery calls",
+    "none",
+    "crash_before_commit",
+    "crash_after_commit_before_ack",
+    "timeout",
+    "duplicate_delivery",
+    "db_disconnect",
+    "poison_job",
+    "exhausted budget reconciles an already-committed intent",
+    "12 cancellation versus claim races",
+    "database rejects mutation of all three journals",
+    "event state-machine property across all test jobs",
+    "real PostgreSQL process restart preserves all rows and API reconnects",
+    "container health command against native Java API with a non-superuser DB login",
+    "pg_dump and pg_restore to a second DB; all row contents identical",
+    "OpenTelemetry HTTP spans and Prometheus counters"
+  ],
+  "native_scenarios": {
+    "none": {
+      "first_worker_exit": 0,
+      "state": "SUCCEEDED",
+      "attempt": 1,
+      "outbox": 1,
+      "effects": 1,
+      "token": 1,
+      "events": [
+        {
+          "seq": 20,
+          "kind": "QUEUED",
+          "token": 0
+        },
+        {
+          "seq": 21,
+          "kind": "LEASED",
+          "token": 1
+        },
+        {
+          "seq": 22,
+          "kind": "RUNNING",
+          "token": 1
+        },
+        {
+          "seq": 23,
+          "kind": "HEARTBEAT",
+          "token": 1
+        },
+        {
+          "seq": 24,
+          "kind": "HEARTBEAT",
+          "token": 1
+        },
+        {
+          "seq": 25,
+          "kind": "HEARTBEAT",
+          "token": 1
+        },
+        {
+          "seq": 26,
+          "kind": "HEARTBEAT",
+          "token": 1
+        },
+        {
+          "seq": 27,
+          "kind": "HEARTBEAT",
+          "token": 1
+        },
+        {
+          "seq": 28,
+          "kind": "OUTBOX_COMMITTED",
+          "token": 1
+        },
+        {
+          "seq": 29,
+          "kind": "SUCCEEDED",
+          "token": 1
+        },
+        {
+          "seq": 30,
+          "kind": "EFFECT_RECORDED",
+          "token": 1
+        }
+      ]
+    },
+    "crash_before_commit": {
+      "first_worker_exit": -9,
+      "state": "SUCCEEDED",
+      "attempt": 2,
+      "outbox": 1,
+      "effects": 1,
+      "token": 2,
+      "events": [
+        {
+          "seq": 31,
+          "kind": "QUEUED",
+          "token": 0
+        },
+        {
+          "seq": 32,
+          "kind": "LEASED",
+          "token": 1
+        },
+        {
+          "seq": 33,
+          "kind": "RUNNING",
+          "token": 1
+        },
+        {
+          "seq": 34,
+          "kind": "CRASH_WINDOW",
+          "token": 1
+        },
+        {
+          "seq": 36,
+          "kind": "LEASE_EXPIRED",
+          "token": 1
+        },
+        {
+          "seq": 37,
+          "kind": "RETRY_WAIT",
+          "token": 1
+        },
+        {
+          "seq": 38,
+          "kind": "LEASED",
+          "token": 2
+        },
+        {
+          "seq": 39,
+          "kind": "RUNNING",
+          "token": 2
+        },
+        {
+          "seq": 40,
+          "kind": "OUTBOX_COMMITTED",
+          "token": 2
+        },
+        {
+          "seq": 41,
+          "kind": "SUCCEEDED",
+          "token": 2
+        },
+        {
+          "seq": 42,
+          "kind": "EFFECT_RECORDED",
+          "token": 2
+        }
+      ]
+    },
+    "crash_after_commit_before_ack": {
+      "first_worker_exit": -9,
+      "state": "SUCCEEDED",
+      "attempt": 2,
+      "outbox": 1,
+      "effects": 1,
+      "token": 2,
+      "events": [
+        {
+          "seq": 43,
+          "kind": "QUEUED",
+          "token": 0
+        },
+        {
+          "seq": 44,
+          "kind": "LEASED",
+          "token": 1
+        },
+        {
+          "seq": 45,
+          "kind": "RUNNING",
+          "token": 1
+        },
+        {
+          "seq": 46,
+          "kind": "OUTBOX_COMMITTED",
+          "token": 1
+        },
+        {
+          "seq": 47,
+          "kind": "CRASH_WINDOW",
+          "token": 1
+        },
+        {
+          "seq": 48,
+          "kind": "LEASE_EXPIRED",
+          "token": 1
+        },
+        {
+          "seq": 49,
+          "kind": "RETRY_WAIT",
+          "token": 1
+        },
+        {
+          "seq": 50,
+          "kind": "EFFECT_RECORDED",
+          "token": 1
+        },
+        {
+          "seq": 51,
+          "kind": "LEASED",
+          "token": 2
+        },
+        {
+          "seq": 52,
+          "kind": "RUNNING",
+          "token": 2
+        },
+        {
+          "seq": 53,
+          "kind": "OUTBOX_REUSED",
+          "token": 2
+        },
+        {
+          "seq": 54,
+          "kind": "SUCCEEDED",
+          "token": 2
+        }
+      ]
+    },
+    "timeout": {
+      "first_worker_exit": 0,
+      "state": "SUCCEEDED",
+      "attempt": 2,
+      "outbox": 1,
+      "effects": 1,
+      "token": 2,
+      "events": [
+        {
+          "seq": 55,
+          "kind": "QUEUED",
+          "token": 0
+        },
+        {
+          "seq": 56,
+          "kind": "LEASED",
+          "token": 1
+        },
+        {
+          "seq": 57,
+          "kind": "RUNNING",
+          "token": 1
+        },
+        {
+          "seq": 58,
+          "kind": "TIMEOUT",
+          "token": 1
+        },
+        {
+          "seq": 59,
+          "kind": "LEASE_EXPIRED",
+          "token": 1
+        },
+        {
+          "seq": 60,
+          "kind": "RETRY_WAIT",
+          "token": 1
+        },
+        {
+          "seq": 61,
+          "kind": "LEASED",
+          "token": 2
+        },
+        {
+          "seq": 62,
+          "kind": "RUNNING",
+          "token": 2
+        },
+        {
+          "seq": 63,
+          "kind": "OUTBOX_COMMITTED",
+          "token": 2
+        },
+        {
+          "seq": 64,
+          "kind": "SUCCEEDED",
+          "token": 2
+        },
+        {
+          "seq": 65,
+          "kind": "EFFECT_RECORDED",
+          "token": 2
+        }
+      ]
+    },
+    "duplicate_delivery": {
+      "first_worker_exit": 0,
+      "state": "SUCCEEDED",
+      "attempt": 1,
+      "outbox": 1,
+      "effects": 1,
+      "token": 1,
+      "events": [
+        {
+          "seq": 66,
+          "kind": "QUEUED",
+          "token": 0
+        },
+        {
+          "seq": 67,
+          "kind": "LEASED",
+          "token": 1
+        },
+        {
+          "seq": 68,
+          "kind": "RUNNING",
+          "token": 1
+        },
+        {
+          "seq": 69,
+          "kind": "OUTBOX_COMMITTED",
+          "token": 1
+        },
+        {
+          "seq": 70,
+          "kind": "EFFECT_RECORDED",
+          "token": 1
+        },
+        {
+          "seq": 71,
+          "kind": "DUPLICATE_SUPPRESSED",
+          "token": 1
+        },
+        {
+          "seq": 72,
+          "kind": "SUCCEEDED",
+          "token": 1
+        }
+      ]
+    },
+    "db_disconnect": {
+      "first_worker_exit": 1,
+      "state": "SUCCEEDED",
+      "attempt": 2,
+      "outbox": 1,
+      "effects": 1,
+      "token": 2,
+      "events": [
+        {
+          "seq": 73,
+          "kind": "QUEUED",
+          "token": 0
+        },
+        {
+          "seq": 74,
+          "kind": "LEASED",
+          "token": 1
+        },
+        {
+          "seq": 75,
+          "kind": "RUNNING",
+          "token": 1
+        },
+        {
+          "seq": 76,
+          "kind": "DB_DISCONNECT",
+          "token": 1
+        },
+        {
+          "seq": 78,
+          "kind": "LEASE_EXPIRED",
+          "token": 1
+        },
+        {
+          "seq": 79,
+          "kind": "RETRY_WAIT",
+          "token": 1
+        },
+        {
+          "seq": 80,
+          "kind": "LEASED",
+          "token": 2
+        },
+        {
+          "seq": 81,
+          "kind": "RUNNING",
+          "token": 2
+        },
+        {
+          "seq": 82,
+          "kind": "OUTBOX_COMMITTED",
+          "token": 2
+        },
+        {
+          "seq": 83,
+          "kind": "SUCCEEDED",
+          "token": 2
+        },
+        {
+          "seq": 84,
+          "kind": "EFFECT_RECORDED",
+          "token": 2
+        }
+      ]
+    },
+    "poison_job": {
+      "first_worker_exit": 0,
+      "state": "DEAD_LETTER",
+      "attempt": 3,
+      "outbox": 0,
+      "effects": 0,
+      "token": 3,
+      "events": [
+        {
+          "seq": 85,
+          "kind": "QUEUED",
+          "token": 0
+        },
+        {
+          "seq": 86,
+          "kind": "LEASED",
+          "token": 1
+        },
+        {
+          "seq": 87,
+          "kind": "RUNNING",
+          "token": 1
+        },
+        {
+          "seq": 88,
+          "kind": "RETRY_WAIT",
+          "token": 1
+        },
+        {
+          "seq": 89,
+          "kind": "LEASED",
+          "token": 2
+        },
+        {
+          "seq": 90,
+          "kind": "RUNNING",
+          "token": 2
+        },
+        {
+          "seq": 91,
+          "kind": "RETRY_WAIT",
+          "token": 2
+        },
+        {
+          "seq": 92,
+          "kind": "LEASED",
+          "token": 3
+        },
+        {
+          "seq": 93,
+          "kind": "RUNNING",
+          "token": 3
+        },
+        {
+          "seq": 94,
+          "kind": "DEAD_LETTER",
+          "token": 3
+        }
+      ]
+    }
+  },
+  "matched_pairs": {
+    "control": {
+      "fault": "none",
+      "work_ms": 0,
+      "max_attempts": 3,
+      "worker_exit": 0,
+      "after_first_worker": {
+        "state": "SUCCEEDED",
+        "outbox": 1,
+        "effects": 0
+      },
+      "final": {
+        "state": "SUCCEEDED",
+        "attempt": 1,
+        "token": 1,
+        "outbox": 1,
+        "effects": 1
+      },
+      "events": [
+        {
+          "seq": 1,
+          "token": 0,
+          "kind": "QUEUED"
+        },
+        {
+          "seq": 2,
+          "token": 1,
+          "kind": "LEASED"
+        },
+        {
+          "seq": 3,
+          "token": 1,
+          "kind": "RUNNING"
+        },
+        {
+          "seq": 4,
+          "token": 1,
+          "kind": "OUTBOX_COMMITTED"
+        },
+        {
+          "seq": 5,
+          "token": 1,
+          "kind": "SUCCEEDED"
+        },
+        {
+          "seq": 6,
+          "token": 1,
+          "kind": "EFFECT_RECORDED"
+        }
+      ]
+    },
+    "incident": {
+      "fault": "crash_after_commit_before_ack",
+      "work_ms": 0,
+      "max_attempts": 3,
+      "worker_exit": -9,
+      "after_first_worker": {
+        "state": "RUNNING",
+        "outbox": 1,
+        "effects": 0
+      },
+      "final": {
+        "state": "SUCCEEDED",
+        "attempt": 2,
+        "token": 2,
+        "outbox": 1,
+        "effects": 1
+      },
+      "events": [
+        {
+          "seq": 7,
+          "token": 0,
+          "kind": "QUEUED"
+        },
+        {
+          "seq": 8,
+          "token": 1,
+          "kind": "LEASED"
+        },
+        {
+          "seq": 9,
+          "token": 1,
+          "kind": "RUNNING"
+        },
+        {
+          "seq": 10,
+          "token": 1,
+          "kind": "OUTBOX_COMMITTED"
+        },
+        {
+          "seq": 11,
+          "token": 1,
+          "kind": "CRASH_WINDOW"
+        },
+        {
+          "seq": 12,
+          "token": 1,
+          "kind": "LEASE_EXPIRED"
+        },
+        {
+          "seq": 13,
+          "token": 1,
+          "kind": "RETRY_WAIT"
+        },
+        {
+          "seq": 14,
+          "token": 1,
+          "kind": "EFFECT_RECORDED"
+        },
+        {
+          "seq": 15,
+          "token": 2,
+          "kind": "LEASED"
+        },
+        {
+          "seq": 16,
+          "token": 2,
+          "kind": "RUNNING"
+        },
+        {
+          "seq": 17,
+          "token": 2,
+          "kind": "OUTBOX_REUSED"
+        },
+        {
+          "seq": 18,
+          "token": 2,
+          "kind": "SUCCEEDED"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "path": "src/main/java/lab/faultline/Database.java",
+    "start": 35,
+    "end": 50
+  },
+  {
+    "path": "src/main/java/lab/faultline/Worker.java",
+    "start": 131,
+    "end": 155
+  },
+  {
+    "path": "src/main/java/lab/faultline/Database.java",
+    "start": 110,
+    "end": 141
+  },
+  {
+    "path": "src/main/resources/db/migration/V001__queue.sql",
+    "start": 30,
+    "end": 46
+  },
+  {
+    "path": "src/main/resources/db/migration/V001__queue.sql",
+    "start": 20,
+    "end": 26
+  },
+  {
+    "path": "src/main/resources/db/migration/V001__queue.sql",
+    "start": 60,
+    "end": 74
+  },
+  {
+    "path": "tests/integration.py",
+    "start": 148,
+    "end": 163
+  },
+  {
+    "path": "src/main/resources/db/migration/V001__queue.sql",
+    "start": 75,
+    "end": 84
+  },
+  {
+    "path": "src/main/java/lab/faultline/Worker.java",
+    "start": 62,
+    "end": 81
+  },
+  {
+    "path": "tests/integration.py",
+    "start": 164,
+    "end": 179
+  },
+  {
+    "path": "tests/integration.py",
+    "start": 124,
+    "end": 146
+  },
+  {
+    "path": "src/main/resources/db/migration/V001__queue.sql",
+    "start": 85,
+    "end": 108
+  },
+  {
+    "path": "tests/integration.py",
+    "start": 180,
+    "end": 184
+  },
+  {
+    "path": "tests/integration.py",
+    "start": 53,
+    "end": 60
+  }
+]

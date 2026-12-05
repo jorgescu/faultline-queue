@@ -1,0 +1,9 @@
+{
+  "project": "faultline",
+  "pip_locks": [
+    "ci/requirements.txt"
+  ],
+  "artifacts": [
+    "target/faultline-queue-1.0.0.jar"
+  ]
+}

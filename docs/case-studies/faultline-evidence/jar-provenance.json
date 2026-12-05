@@ -1,0 +1,10 @@
+{
+  "method": "Executed unchanged producer behavior using the verified MP-11 release classes with the MP-17 replay script. No Maven build performed in MP-19.",
+  "ancestor_jar_sha256": "0adb0bcc92ba54d49e3e44765c136596a18338272b90a0cdf02c0e94a73a5894",
+  "executed_jar_sha256": "076901c634f3d92999c6f958eefcc32dc9e7270c76552e9237a4e1cec1ecffcf",
+  "difference_in_jar_entries": [
+    "web/app.js"
+  ],
+  "identical_application_class_files": 11,
+  "embedded_sql_and_web_js_match_producer_revision": true
+}

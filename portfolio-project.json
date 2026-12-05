@@ -1,0 +1,18 @@
+{
+  "title": "Faultline Queue",
+  "id": "faultline",
+  "status": "integration-replay",
+  "demo": "docs/demo/replay.html",
+  "version": "1.0.0",
+  "repo": null,
+  "evidence": [
+    "docs/case-studies/faultline-evidence/run.json",
+    "tests/integration.py",
+    "docs/benchmark.md"
+  ],
+  "summary": "Inspect a Java/PostgreSQL worker crash that took two attempts and produced one synthetic recipient effect.",
+  "quickstart": "docs/quickstart.md",
+  "implementation": "src/main/resources/db/migration/V001__queue.sql",
+  "visual": "docs/case-studies/faultline-evidence/faultline.svg",
+  "caseStudy": "docs/case-studies/faultline-idempotency.md"
+}

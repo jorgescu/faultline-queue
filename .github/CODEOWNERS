@@ -1,0 +1,6 @@
+# Enable required code-owner review in repository rules.
+/.github/ @jorgescu
+/ci/ @jorgescu
+/scripts/verify.sh @jorgescu
+/scripts/supply_chain.py @jorgescu
+/scripts/package_ci.py @jorgescu

@@ -1,0 +1,42 @@
+{
+  "pkg:pypi/attrs@26.1.0": {
+    "label": "MIT",
+    "metadata_sha256": "a882bf941fb4a0bb748d0194df544121cc130f5fb15a710ab6b804c17d2899b7",
+    "url": "https://pypi.org/pypi/attrs/26.1.0/json"
+  },
+  "pkg:pypi/jsonschema-specifications@2025.9.1": {
+    "label": "MIT",
+    "metadata_sha256": "91810d8f79384375ad0c0cf631e06903e2790b030d3fad2f1ad657b20ddd839e",
+    "url": "https://pypi.org/pypi/jsonschema-specifications/2025.9.1/json"
+  },
+  "pkg:pypi/jsonschema@4.25.1": {
+    "label": "MIT",
+    "metadata_sha256": "89147a276d194f27bdf626f63c3cb3cb6b8ad6313ce5e87a59ba789835ef23fb",
+    "url": "https://pypi.org/pypi/jsonschema/4.25.1/json"
+  },
+  "pkg:pypi/psycopg-binary@3.3.9": {
+    "label": "LGPL-3.0-only",
+    "metadata_sha256": "2bf13ba4fc03aedf792b04bd85c3778770328a9bdad3704241077b40269430f1",
+    "url": "https://pypi.org/pypi/psycopg-binary/3.3.9/json"
+  },
+  "pkg:pypi/psycopg@3.3.9": {
+    "label": "LGPL-3.0-only",
+    "metadata_sha256": "1f12c5d78952e3d48740ce71a57a600b4a35c19d4820dc3f38f744a5524472ca",
+    "url": "https://pypi.org/pypi/psycopg/3.3.9/json"
+  },
+  "pkg:pypi/referencing@0.37.0": {
+    "label": "MIT",
+    "metadata_sha256": "a67968d8e03aa45e650fc2ff0d07796676db1a7841ce8e810bf2dba5af689464",
+    "url": "https://pypi.org/pypi/referencing/0.37.0/json"
+  },
+  "pkg:pypi/rpds-py@2026.9.1": {
+    "label": "MIT",
+    "metadata_sha256": "93808b9ff27aabe26d9a4f03b28422d1d05c3fb8716d88f3826e7ddf4b0b258b",
+    "url": "https://pypi.org/pypi/rpds-py/2026.9.1/json"
+  },
+  "pkg:pypi/typing-extensions@4.16.0": {
+    "label": "PSF-2.0",
+    "metadata_sha256": "2140da00d62dde967f52d0be0ae28444f1d6a3fe603f52c83c23988c32122d5a",
+    "url": "https://pypi.org/pypi/typing-extensions/4.16.0/json"
+  }
+}

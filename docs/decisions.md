@@ -1,0 +1,5 @@
+# Queue contract and decisions
+
+The database is the authority on ownership and time. A producer scopes its idempotency key to a client. Reusing the key with a different normalized request is a conflict. An attempt can publish one synthetic notification intent per job. A consumer writes an inbox receipt and the simulated effect as one row with a unique job key. A process may disappear between any two commits. An actual external mail or payments API would need its own idempotency contract.
+
+PostgreSQL gives row locking, durability, unique constraints and a transaction boundary shared by queue state and event history. Process memory loses work after a restart. Redis with an external effects database would require a second durability and recovery protocol. Java 21's HTTP server and JDBC keep the SQL boundaries inspectable and the runnable artifact small. The migration runner uses a transactional PostgreSQL advisory lock and a content hash. The dashboard reads the same API as scripts. The local lab assumes a trusted operator on loopback. Client labels partition demo data; they are not authenticated identities.

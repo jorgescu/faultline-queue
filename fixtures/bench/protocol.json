@@ -1,0 +1,12 @@
+{
+  "project": "faultline",
+  "seed": 2401,
+  "inputs": [
+    "scripts/initdb/01-role.sh",
+    "src/main/resources/db/migration/V001__queue.sql"
+  ],
+  "trials": 3,
+  "clients": 12,
+  "requests": 24,
+  "warmup": 1
+}
