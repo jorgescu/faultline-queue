@@ -1,0 +1,71 @@
+{
+  "counterexamples": {
+    "duplicate_effect_violation": {
+      "broken_model_violations": [
+        {
+          "detail": "3 EFFECT_RECORDED events for one job (unique inbox key violated)",
+          "evidence": [
+            5,
+            6,
+            8
+          ],
+          "invariant": "effect_dedup",
+          "job_id": "job-0001"
+        }
+      ],
+      "correct_model_violations": [],
+      "detection": {
+        "broken_detected": true,
+        "broken_families": [
+          "effect_dedup"
+        ],
+        "correct_clean": true
+      },
+      "expected_violation_families": [
+        "effect_dedup"
+      ]
+    },
+    "stale_fencing_violation": {
+      "broken_model_violations": [
+        {
+          "detail": "OUTBOX_COMMITTED at seq 6 resurrects DEAD_LETTER without operator repair (stale actor)",
+          "evidence": [
+            6
+          ],
+          "invariant": "terminal_absorbing",
+          "job_id": "job-0001"
+        },
+        {
+          "detail": "SUCCEEDED at seq 7 resurrects DEAD_LETTER without operator repair (stale actor)",
+          "evidence": [
+            7
+          ],
+          "invariant": "terminal_absorbing",
+          "job_id": "job-0001"
+        },
+        {
+          "detail": "EFFECT_RECORDED at seq 8 resurrects DEAD_LETTER without operator repair (stale actor)",
+          "evidence": [
+            8
+          ],
+          "invariant": "terminal_absorbing",
+          "job_id": "job-0001"
+        }
+      ],
+      "correct_model_violations": [],
+      "detection": {
+        "broken_detected": true,
+        "broken_families": [
+          "terminal_absorbing"
+        ],
+        "correct_clean": true
+      },
+      "expected_violation_families": [
+        "terminal_absorbing"
+      ]
+    }
+  },
+  "execution_mode": "simulation",
+  "purpose": "Detection-power proof: the same schedule drives the correct model (must stay clean) and a deliberately broken model (must be caught).",
+  "seed": 20261206
+}

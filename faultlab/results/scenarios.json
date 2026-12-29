@@ -1,0 +1,1393 @@
+{
+  "execution_mode": "simulation",
+  "guarantee": "at-least-once execution with effect de-duplication (one durable intent and one recorded effect per job); NOT exactly-once delivery \u2014 a worker may execute a job more than once",
+  "scenarios": {
+    "clean_control": {
+      "actions": [
+        {
+          "actor": "worker-clean",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 0,
+          "token": 1
+        },
+        {
+          "actor": "worker-clean",
+          "job": "job-0001",
+          "op": "heartbeat",
+          "t": 549,
+          "token": 1
+        },
+        {
+          "actor": "worker-clean",
+          "job": "job-0001",
+          "op": "ack",
+          "t": 900,
+          "token": 1
+        },
+        {
+          "actor": "recipient",
+          "delivered": 1,
+          "job": null,
+          "op": "deliver-pump",
+          "t": 900
+        }
+      ],
+      "expectation_problems": [],
+      "expectations_met": true,
+      "journals": {
+        "job-0001": [
+          {
+            "at": 0,
+            "detail": "Producer submitted a job",
+            "job_id": "job-0001",
+            "kind": "QUEUED",
+            "seq": 1,
+            "token": 0
+          },
+          {
+            "at": 0,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 2,
+            "token": 1
+          },
+          {
+            "at": 0,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 3,
+            "token": 1
+          },
+          {
+            "at": 549,
+            "detail": "Lease extended by the current owner",
+            "job_id": "job-0001",
+            "kind": "HEARTBEAT",
+            "seq": 4,
+            "token": 1
+          },
+          {
+            "at": 900,
+            "detail": "One durable intent per job",
+            "job_id": "job-0001",
+            "kind": "OUTBOX_COMMITTED",
+            "seq": 5,
+            "token": 1
+          },
+          {
+            "at": 900,
+            "detail": "Worker acknowledged the durable intent",
+            "job_id": "job-0001",
+            "kind": "SUCCEEDED",
+            "seq": 6,
+            "token": 1
+          },
+          {
+            "at": 900,
+            "detail": "Recipient checked its unique inbox key",
+            "job_id": "job-0001",
+            "kind": "EFFECT_RECORDED",
+            "seq": 7,
+            "token": 1
+          }
+        ]
+      },
+      "notes": [],
+      "quiesced": true,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    "crash_after_commit_before_ack": {
+      "actions": [
+        {
+          "actor": "worker-cacba-1",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 0,
+          "token": 1
+        },
+        {
+          "actor": "worker-cacba-1",
+          "job": "job-0001",
+          "op": "crash-after-commit",
+          "t": 10,
+          "token": 1
+        },
+        {
+          "actor": "clock",
+          "job": "job-0001",
+          "op": "wait-backoff",
+          "t": 606,
+          "until": 606
+        },
+        {
+          "actor": "worker-cacba-2",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 606,
+          "token": 2
+        },
+        {
+          "actor": "worker-cacba-2",
+          "job": "job-0001",
+          "op": "ack",
+          "t": 616,
+          "token": 2
+        }
+      ],
+      "expectation_problems": [],
+      "expectations_met": true,
+      "journals": {
+        "job-0001": [
+          {
+            "at": 0,
+            "detail": "Producer submitted a job",
+            "job_id": "job-0001",
+            "kind": "QUEUED",
+            "seq": 1,
+            "token": 0
+          },
+          {
+            "at": 0,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 2,
+            "token": 1
+          },
+          {
+            "at": 0,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 3,
+            "token": 1
+          },
+          {
+            "at": 10,
+            "detail": "One durable intent per job",
+            "job_id": "job-0001",
+            "kind": "OUTBOX_COMMITTED",
+            "seq": 4,
+            "token": 1
+          },
+          {
+            "at": 10,
+            "detail": "Intent committed; worker exits before acknowledgment",
+            "job_id": "job-0001",
+            "kind": "CRASH_WINDOW",
+            "seq": 5,
+            "token": 1
+          },
+          {
+            "at": 561,
+            "detail": "DB time exceeded the lease",
+            "job_id": "job-0001",
+            "kind": "LEASE_EXPIRED",
+            "seq": 6,
+            "token": 1
+          },
+          {
+            "at": 561,
+            "detail": "Expired lease \u00b7 backoff 45 ms",
+            "job_id": "job-0001",
+            "kind": "RETRY_WAIT",
+            "seq": 7,
+            "token": 1
+          },
+          {
+            "at": 561,
+            "detail": "Recipient checked its unique inbox key",
+            "job_id": "job-0001",
+            "kind": "EFFECT_RECORDED",
+            "seq": 8,
+            "token": 1
+          },
+          {
+            "at": 606,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 9,
+            "token": 2
+          },
+          {
+            "at": 606,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 10,
+            "token": 2
+          },
+          {
+            "at": 616,
+            "detail": "One durable intent per job",
+            "job_id": "job-0001",
+            "kind": "OUTBOX_REUSED",
+            "seq": 11,
+            "token": 2
+          },
+          {
+            "at": 616,
+            "detail": "Worker acknowledged the durable intent",
+            "job_id": "job-0001",
+            "kind": "SUCCEEDED",
+            "seq": 12,
+            "token": 2
+          }
+        ]
+      },
+      "notes": [
+        "Two attempts produced one durable intent and one effect (the README's headline guarantee)."
+      ],
+      "quiesced": true,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    "crash_before_commit": {
+      "actions": [
+        {
+          "actor": "worker-cbc-1",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 0,
+          "token": 1
+        },
+        {
+          "actor": "worker-cbc-1",
+          "job": "job-0001",
+          "op": "crash-before-commit",
+          "t": 10,
+          "token": 1
+        },
+        {
+          "actor": "clock",
+          "job": "job-0001",
+          "op": "wait-backoff",
+          "t": 606,
+          "until": 606
+        },
+        {
+          "actor": "worker-cbc-2",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 606,
+          "token": 2
+        },
+        {
+          "actor": "worker-cbc-2",
+          "job": "job-0001",
+          "op": "ack",
+          "t": 616,
+          "token": 2
+        },
+        {
+          "actor": "recipient",
+          "delivered": 1,
+          "job": null,
+          "op": "deliver-pump",
+          "t": 616
+        }
+      ],
+      "expectation_problems": [],
+      "expectations_met": true,
+      "journals": {
+        "job-0001": [
+          {
+            "at": 0,
+            "detail": "Producer submitted a job",
+            "job_id": "job-0001",
+            "kind": "QUEUED",
+            "seq": 1,
+            "token": 0
+          },
+          {
+            "at": 0,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 2,
+            "token": 1
+          },
+          {
+            "at": 0,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 3,
+            "token": 1
+          },
+          {
+            "at": 0,
+            "detail": "Intent transaction will end before commit",
+            "job_id": "job-0001",
+            "kind": "CRASH_WINDOW",
+            "seq": 4,
+            "token": 1
+          },
+          {
+            "at": 561,
+            "detail": "DB time exceeded the lease",
+            "job_id": "job-0001",
+            "kind": "LEASE_EXPIRED",
+            "seq": 5,
+            "token": 1
+          },
+          {
+            "at": 561,
+            "detail": "Expired lease \u00b7 backoff 45 ms",
+            "job_id": "job-0001",
+            "kind": "RETRY_WAIT",
+            "seq": 6,
+            "token": 1
+          },
+          {
+            "at": 606,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 7,
+            "token": 2
+          },
+          {
+            "at": 606,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 8,
+            "token": 2
+          },
+          {
+            "at": 616,
+            "detail": "One durable intent per job",
+            "job_id": "job-0001",
+            "kind": "OUTBOX_COMMITTED",
+            "seq": 9,
+            "token": 2
+          },
+          {
+            "at": 616,
+            "detail": "Worker acknowledged the durable intent",
+            "job_id": "job-0001",
+            "kind": "SUCCEEDED",
+            "seq": 10,
+            "token": 2
+          },
+          {
+            "at": 616,
+            "detail": "Recipient checked its unique inbox key",
+            "job_id": "job-0001",
+            "kind": "EFFECT_RECORDED",
+            "seq": 11,
+            "token": 2
+          }
+        ]
+      },
+      "notes": [
+        "The crashed token's OUTBOX_COMMITTED never persisted; only the CRASH_WINDOW mark (its own transaction) did."
+      ],
+      "quiesced": true,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    "db_disconnect": {
+      "actions": [
+        {
+          "actor": "worker-disc-1",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 0,
+          "token": 1
+        },
+        {
+          "actor": "worker-disc-1",
+          "job": "job-0001",
+          "op": "db-disconnect",
+          "t": 10,
+          "token": 1
+        },
+        {
+          "actor": "clock",
+          "job": "job-0001",
+          "op": "wait-backoff",
+          "t": 606,
+          "until": 606
+        },
+        {
+          "actor": "worker-disc-2",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 606,
+          "token": 2
+        },
+        {
+          "actor": "worker-disc-2",
+          "job": "job-0001",
+          "op": "ack",
+          "t": 616,
+          "token": 2
+        },
+        {
+          "actor": "recipient",
+          "delivered": 1,
+          "job": null,
+          "op": "deliver-pump",
+          "t": 616
+        }
+      ],
+      "expectation_problems": [],
+      "expectations_met": true,
+      "journals": {
+        "job-0001": [
+          {
+            "at": 0,
+            "detail": "Producer submitted a job",
+            "job_id": "job-0001",
+            "kind": "QUEUED",
+            "seq": 1,
+            "token": 0
+          },
+          {
+            "at": 0,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 2,
+            "token": 1
+          },
+          {
+            "at": 0,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 3,
+            "token": 1
+          },
+          {
+            "at": 0,
+            "detail": "Intent transaction will end before commit",
+            "job_id": "job-0001",
+            "kind": "DB_DISCONNECT",
+            "seq": 4,
+            "token": 1
+          },
+          {
+            "at": 561,
+            "detail": "DB time exceeded the lease",
+            "job_id": "job-0001",
+            "kind": "LEASE_EXPIRED",
+            "seq": 5,
+            "token": 1
+          },
+          {
+            "at": 561,
+            "detail": "Expired lease \u00b7 backoff 45 ms",
+            "job_id": "job-0001",
+            "kind": "RETRY_WAIT",
+            "seq": 6,
+            "token": 1
+          },
+          {
+            "at": 606,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 7,
+            "token": 2
+          },
+          {
+            "at": 606,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 8,
+            "token": 2
+          },
+          {
+            "at": 616,
+            "detail": "One durable intent per job",
+            "job_id": "job-0001",
+            "kind": "OUTBOX_COMMITTED",
+            "seq": 9,
+            "token": 2
+          },
+          {
+            "at": 616,
+            "detail": "Worker acknowledged the durable intent",
+            "job_id": "job-0001",
+            "kind": "SUCCEEDED",
+            "seq": 10,
+            "token": 2
+          },
+          {
+            "at": 616,
+            "detail": "Recipient checked its unique inbox key",
+            "job_id": "job-0001",
+            "kind": "EFFECT_RECORDED",
+            "seq": 11,
+            "token": 2
+          }
+        ]
+      },
+      "notes": [],
+      "quiesced": true,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    "duplicate_delivery": {
+      "actions": [
+        {
+          "actor": "worker-dup",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 0,
+          "token": 1
+        },
+        {
+          "actor": "worker-dup",
+          "job": "job-0001",
+          "op": "duplicate-delivery",
+          "t": 10,
+          "token": 1
+        },
+        {
+          "actor": "worker-dup",
+          "job": "job-0001",
+          "op": "ack",
+          "t": 10,
+          "token": 1
+        }
+      ],
+      "expectation_problems": [],
+      "expectations_met": true,
+      "journals": {
+        "job-0001": [
+          {
+            "at": 0,
+            "detail": "Producer submitted a job",
+            "job_id": "job-0001",
+            "kind": "QUEUED",
+            "seq": 1,
+            "token": 0
+          },
+          {
+            "at": 0,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 2,
+            "token": 1
+          },
+          {
+            "at": 0,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 3,
+            "token": 1
+          },
+          {
+            "at": 10,
+            "detail": "One durable intent per job",
+            "job_id": "job-0001",
+            "kind": "OUTBOX_COMMITTED",
+            "seq": 4,
+            "token": 1
+          },
+          {
+            "at": 10,
+            "detail": "Recipient checked its unique inbox key",
+            "job_id": "job-0001",
+            "kind": "EFFECT_RECORDED",
+            "seq": 5,
+            "token": 1
+          },
+          {
+            "at": 10,
+            "detail": "Recipient checked its unique inbox key",
+            "job_id": "job-0001",
+            "kind": "DUPLICATE_SUPPRESSED",
+            "seq": 6,
+            "token": 1
+          },
+          {
+            "at": 10,
+            "detail": "Worker acknowledged the durable intent",
+            "job_id": "job-0001",
+            "kind": "SUCCEEDED",
+            "seq": 7,
+            "token": 1
+          },
+          {
+            "at": 10,
+            "detail": "Recipient checked its unique inbox key",
+            "job_id": "job-0001",
+            "kind": "DUPLICATE_SUPPRESSED",
+            "seq": 8,
+            "token": 1
+          }
+        ]
+      },
+      "notes": [
+        "Three delivery calls (two in-attempt, one post-ack) collapse to one EFFECT_RECORDED."
+      ],
+      "quiesced": true,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    "lease_expiry": {
+      "actions": [
+        {
+          "actor": "worker-timeout-1",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 0,
+          "token": 1
+        },
+        {
+          "actor": "worker-timeout-1",
+          "job": "job-0001",
+          "op": "timeout-marked",
+          "t": 0,
+          "token": 1
+        },
+        {
+          "actor": "clock",
+          "job": "job-0001",
+          "op": "wait-backoff",
+          "t": 596,
+          "until": 596
+        },
+        {
+          "actor": "worker-timeout-2",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 596,
+          "token": 2
+        },
+        {
+          "actor": "worker-timeout-2",
+          "job": "job-0001",
+          "op": "ack",
+          "t": 606,
+          "token": 2
+        },
+        {
+          "actor": "recipient",
+          "delivered": 1,
+          "job": null,
+          "op": "deliver-pump",
+          "t": 606
+        }
+      ],
+      "expectation_problems": [],
+      "expectations_met": true,
+      "journals": {
+        "job-0001": [
+          {
+            "at": 0,
+            "detail": "Producer submitted a job",
+            "job_id": "job-0001",
+            "kind": "QUEUED",
+            "seq": 1,
+            "token": 0
+          },
+          {
+            "at": 0,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 2,
+            "token": 1
+          },
+          {
+            "at": 0,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 3,
+            "token": 1
+          },
+          {
+            "at": 0,
+            "detail": "Worker stopped renewing its lease",
+            "job_id": "job-0001",
+            "kind": "TIMEOUT",
+            "seq": 4,
+            "token": 1
+          },
+          {
+            "at": 551,
+            "detail": "DB time exceeded the lease",
+            "job_id": "job-0001",
+            "kind": "LEASE_EXPIRED",
+            "seq": 5,
+            "token": 1
+          },
+          {
+            "at": 551,
+            "detail": "Expired lease \u00b7 backoff 45 ms",
+            "job_id": "job-0001",
+            "kind": "RETRY_WAIT",
+            "seq": 6,
+            "token": 1
+          },
+          {
+            "at": 596,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 7,
+            "token": 2
+          },
+          {
+            "at": 596,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 8,
+            "token": 2
+          },
+          {
+            "at": 606,
+            "detail": "One durable intent per job",
+            "job_id": "job-0001",
+            "kind": "OUTBOX_COMMITTED",
+            "seq": 9,
+            "token": 2
+          },
+          {
+            "at": 606,
+            "detail": "Worker acknowledged the durable intent",
+            "job_id": "job-0001",
+            "kind": "SUCCEEDED",
+            "seq": 10,
+            "token": 2
+          },
+          {
+            "at": 606,
+            "detail": "Recipient checked its unique inbox key",
+            "job_id": "job-0001",
+            "kind": "EFFECT_RECORDED",
+            "seq": 11,
+            "token": 2
+          }
+        ]
+      },
+      "notes": [],
+      "quiesced": true,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    "outbox_replay": {
+      "actions": [
+        {
+          "actor": "worker-replay-1",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 0,
+          "token": 1
+        },
+        {
+          "actor": "worker-replay-1",
+          "job": "job-0001",
+          "op": "crash-after-commit",
+          "t": 10,
+          "token": 1
+        },
+        {
+          "actor": "clock",
+          "job": "job-0001",
+          "op": "wait-backoff",
+          "t": 606,
+          "until": 606
+        },
+        {
+          "actor": "worker-replay-2",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 606,
+          "token": 2
+        },
+        {
+          "actor": "worker-replay-2",
+          "job": "job-0001",
+          "op": "ack",
+          "t": 616,
+          "token": 2
+        }
+      ],
+      "expectation_problems": [],
+      "expectations_met": true,
+      "journals": {
+        "job-0001": [
+          {
+            "at": 0,
+            "detail": "Producer submitted a job",
+            "job_id": "job-0001",
+            "kind": "QUEUED",
+            "seq": 1,
+            "token": 0
+          },
+          {
+            "at": 0,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 2,
+            "token": 1
+          },
+          {
+            "at": 0,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 3,
+            "token": 1
+          },
+          {
+            "at": 10,
+            "detail": "One durable intent per job",
+            "job_id": "job-0001",
+            "kind": "OUTBOX_COMMITTED",
+            "seq": 4,
+            "token": 1
+          },
+          {
+            "at": 10,
+            "detail": "Intent committed; worker exits before acknowledgment",
+            "job_id": "job-0001",
+            "kind": "CRASH_WINDOW",
+            "seq": 5,
+            "token": 1
+          },
+          {
+            "at": 561,
+            "detail": "DB time exceeded the lease",
+            "job_id": "job-0001",
+            "kind": "LEASE_EXPIRED",
+            "seq": 6,
+            "token": 1
+          },
+          {
+            "at": 561,
+            "detail": "Expired lease \u00b7 backoff 45 ms",
+            "job_id": "job-0001",
+            "kind": "RETRY_WAIT",
+            "seq": 7,
+            "token": 1
+          },
+          {
+            "at": 561,
+            "detail": "Recipient checked its unique inbox key",
+            "job_id": "job-0001",
+            "kind": "EFFECT_RECORDED",
+            "seq": 8,
+            "token": 1
+          },
+          {
+            "at": 606,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 9,
+            "token": 2
+          },
+          {
+            "at": 606,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 10,
+            "token": 2
+          },
+          {
+            "at": 616,
+            "detail": "One durable intent per job",
+            "job_id": "job-0001",
+            "kind": "OUTBOX_REUSED",
+            "seq": 11,
+            "token": 2
+          },
+          {
+            "at": 616,
+            "detail": "Worker acknowledged the durable intent",
+            "job_id": "job-0001",
+            "kind": "SUCCEEDED",
+            "seq": 12,
+            "token": 2
+          }
+        ]
+      },
+      "notes": [
+        "Submission replay and intent replay are distinct mechanisms; both keep one intent and one effect."
+      ],
+      "quiesced": true,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    "recovery_partial_execution": {
+      "actions": [
+        {
+          "actor": "worker-poison-1",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 0,
+          "token": 1
+        },
+        {
+          "actor": "worker-poison-1",
+          "job": "job-0001",
+          "op": "poison-rejected",
+          "t": 0,
+          "token": 1
+        },
+        {
+          "actor": "clock",
+          "job": "job-0001",
+          "op": "wait-backoff",
+          "t": 45,
+          "until": 45
+        },
+        {
+          "actor": "worker-poison-2",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 45,
+          "token": 2
+        },
+        {
+          "actor": "worker-poison-2",
+          "job": "job-0001",
+          "op": "poison-rejected",
+          "t": 45,
+          "token": 2
+        },
+        {
+          "actor": "clock",
+          "job": "job-0001",
+          "op": "wait-backoff",
+          "t": 140,
+          "until": 140
+        },
+        {
+          "actor": "worker-poison-3",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 140,
+          "token": 3
+        },
+        {
+          "actor": "worker-poison-3",
+          "job": "job-0001",
+          "op": "poison-rejected",
+          "t": 140,
+          "token": 3
+        },
+        {
+          "actor": "worker-repair",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 140,
+          "token": 4
+        },
+        {
+          "actor": "worker-repair",
+          "job": "job-0001",
+          "op": "ack",
+          "t": 150,
+          "token": 4
+        },
+        {
+          "actor": "recipient",
+          "delivered": 1,
+          "job": null,
+          "op": "deliver-pump",
+          "t": 150
+        }
+      ],
+      "expectation_problems": [],
+      "expectations_met": true,
+      "journals": {
+        "job-0001": [
+          {
+            "at": 0,
+            "detail": "Producer submitted a job",
+            "job_id": "job-0001",
+            "kind": "QUEUED",
+            "seq": 1,
+            "token": 0
+          },
+          {
+            "at": 0,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 2,
+            "token": 1
+          },
+          {
+            "at": 0,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 3,
+            "token": 1
+          },
+          {
+            "at": 0,
+            "detail": "Poison payload rejected \u00b7 backoff 45 ms",
+            "job_id": "job-0001",
+            "kind": "RETRY_WAIT",
+            "seq": 4,
+            "token": 1
+          },
+          {
+            "at": 45,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 5,
+            "token": 2
+          },
+          {
+            "at": 45,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 6,
+            "token": 2
+          },
+          {
+            "at": 45,
+            "detail": "Poison payload rejected \u00b7 backoff 95 ms",
+            "job_id": "job-0001",
+            "kind": "RETRY_WAIT",
+            "seq": 7,
+            "token": 2
+          },
+          {
+            "at": 140,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 8,
+            "token": 3
+          },
+          {
+            "at": 140,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 9,
+            "token": 3
+          },
+          {
+            "at": 140,
+            "detail": "Poison payload rejected \u00b7 retry budget exhausted",
+            "job_id": "job-0001",
+            "kind": "DEAD_LETTER",
+            "seq": 10,
+            "token": 3
+          },
+          {
+            "at": 140,
+            "detail": "Operator repaired the synthetic fault and issued a new retry budget",
+            "job_id": "job-0001",
+            "kind": "REQUEUED",
+            "seq": 11,
+            "token": 3
+          },
+          {
+            "at": 140,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 12,
+            "token": 4
+          },
+          {
+            "at": 140,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 13,
+            "token": 4
+          },
+          {
+            "at": 150,
+            "detail": "One durable intent per job",
+            "job_id": "job-0001",
+            "kind": "OUTBOX_COMMITTED",
+            "seq": 14,
+            "token": 4
+          },
+          {
+            "at": 150,
+            "detail": "Worker acknowledged the durable intent",
+            "job_id": "job-0001",
+            "kind": "SUCCEEDED",
+            "seq": 15,
+            "token": 4
+          },
+          {
+            "at": 150,
+            "detail": "Recipient checked its unique inbox key",
+            "job_id": "job-0001",
+            "kind": "EFFECT_RECORDED",
+            "seq": 16,
+            "token": 4
+          }
+        ]
+      },
+      "notes": [
+        "Dead-lettered after 3 poison attempts (DEAD_LETTER), repaired, then succeeded on token 4."
+      ],
+      "quiesced": true,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": true,
+          "state": "SUCCEEDED",
+          "token": 4
+        }
+      },
+      "violations": []
+    },
+    "stale_worker_ownership": {
+      "actions": [
+        {
+          "actor": "worker-stale-slow",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 0,
+          "token": 1
+        },
+        {
+          "actor": "reaper",
+          "expired": 1,
+          "job": "job-0001",
+          "op": "reap",
+          "t": 150
+        },
+        {
+          "actor": "clock",
+          "job": "job-0001",
+          "op": "wait-backoff",
+          "t": 195,
+          "until": 195
+        },
+        {
+          "actor": "worker-stale-fast",
+          "job": "job-0001",
+          "op": "claim",
+          "t": 195,
+          "token": 2
+        },
+        {
+          "actor": "worker-stale-fast",
+          "job": "job-0001",
+          "op": "ack",
+          "t": 205,
+          "token": 2
+        },
+        {
+          "acked": false,
+          "actor": "worker-stale-slow",
+          "job": "job-0001",
+          "op": "zombie-operations",
+          "published": false,
+          "t": 215,
+          "token": 2
+        },
+        {
+          "actor": "recipient",
+          "delivered": 1,
+          "job": null,
+          "op": "deliver-pump",
+          "t": 215
+        }
+      ],
+      "expectation_problems": [],
+      "expectations_met": true,
+      "journals": {
+        "job-0001": [
+          {
+            "at": 0,
+            "detail": "Producer submitted a job",
+            "job_id": "job-0001",
+            "kind": "QUEUED",
+            "seq": 1,
+            "token": 0
+          },
+          {
+            "at": 0,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 2,
+            "token": 1
+          },
+          {
+            "at": 0,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 3,
+            "token": 1
+          },
+          {
+            "at": 150,
+            "detail": "DB time exceeded the lease",
+            "job_id": "job-0001",
+            "kind": "LEASE_EXPIRED",
+            "seq": 4,
+            "token": 1
+          },
+          {
+            "at": 150,
+            "detail": "Expired lease \u00b7 backoff 45 ms",
+            "job_id": "job-0001",
+            "kind": "RETRY_WAIT",
+            "seq": 5,
+            "token": 1
+          },
+          {
+            "at": 195,
+            "detail": "Worker acquired a new fencing token",
+            "job_id": "job-0001",
+            "kind": "LEASED",
+            "seq": 6,
+            "token": 2
+          },
+          {
+            "at": 195,
+            "detail": "Attempt started",
+            "job_id": "job-0001",
+            "kind": "RUNNING",
+            "seq": 7,
+            "token": 2
+          },
+          {
+            "at": 205,
+            "detail": "One durable intent per job",
+            "job_id": "job-0001",
+            "kind": "OUTBOX_COMMITTED",
+            "seq": 8,
+            "token": 2
+          },
+          {
+            "at": 205,
+            "detail": "Worker acknowledged the durable intent",
+            "job_id": "job-0001",
+            "kind": "SUCCEEDED",
+            "seq": 9,
+            "token": 2
+          },
+          {
+            "at": 215,
+            "detail": "Recipient checked its unique inbox key",
+            "job_id": "job-0001",
+            "kind": "EFFECT_RECORDED",
+            "seq": 10,
+            "token": 2
+          }
+        ]
+      },
+      "notes": [
+        "Zombie publish/ack rejected: False; guard observations: 1"
+      ],
+      "quiesced": true,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    }
+  },
+  "seed": 20261206,
+  "simulation_vs_real": "Deterministic model of V001__queue.sql + Worker.java; native Java/PostgreSQL execution (tests/integration.py) is the authoritative path and is BLOCKED without Java 21/Maven/PostgreSQL/Docker."
+}

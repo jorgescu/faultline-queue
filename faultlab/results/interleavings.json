@@ -1,0 +1,1867 @@
+{
+  "execution_mode": "simulation",
+  "guarantee": "at-least-once execution with effect de-duplication (one durable intent and one recorded effect per job); NOT exactly-once delivery \u2014 a worker may execute a job more than once",
+  "per_trial": [
+    {
+      "actions_count": 16,
+      "notes": [
+        "seed=20261206 jobs=3 workers=2 steps=6"
+      ],
+      "seed": 20261206,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 23,
+      "notes": [
+        "seed=20261207 jobs=3 workers=2 steps=8"
+      ],
+      "seed": 20261207,
+      "summary": {
+        "job-0001": {
+          "attempt": 3,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 3
+        },
+        "job-0002": {
+          "attempt": 3,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 3
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 9,
+      "notes": [
+        "seed=20261208 jobs=3 workers=2 steps=3"
+      ],
+      "seed": 20261208,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 13,
+      "notes": [
+        "seed=20261209 jobs=3 workers=2 steps=5"
+      ],
+      "seed": 20261209,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 20,
+      "notes": [
+        "seed=20261210 jobs=3 workers=2 steps=8"
+      ],
+      "seed": 20261210,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 3,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 3
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 13,
+      "notes": [
+        "seed=20261211 jobs=3 workers=2 steps=7"
+      ],
+      "seed": 20261211,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 3,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 3
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 14,
+      "notes": [
+        "seed=20261212 jobs=3 workers=2 steps=6"
+      ],
+      "seed": 20261212,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 21,
+      "notes": [
+        "seed=20261213 jobs=3 workers=2 steps=7"
+      ],
+      "seed": 20261213,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0003": {
+          "attempt": 3,
+          "effects": 0,
+          "max_attempts": 3,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 3
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 9,
+      "notes": [
+        "seed=20261214 jobs=3 workers=2 steps=6"
+      ],
+      "seed": 20261214,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 13,
+      "notes": [
+        "seed=20261215 jobs=3 workers=2 steps=5"
+      ],
+      "seed": 20261215,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 11,
+      "notes": [
+        "seed=20261216 jobs=3 workers=2 steps=4"
+      ],
+      "seed": 20261216,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 9,
+      "notes": [
+        "seed=20261217 jobs=3 workers=2 steps=6"
+      ],
+      "seed": 20261217,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 13,
+      "notes": [
+        "seed=20261218 jobs=3 workers=2 steps=5"
+      ],
+      "seed": 20261218,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 12,
+      "notes": [
+        "seed=20261219 jobs=3 workers=2 steps=4"
+      ],
+      "seed": 20261219,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 9,
+      "notes": [
+        "seed=20261220 jobs=3 workers=2 steps=3"
+      ],
+      "seed": 20261220,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 9,
+      "notes": [
+        "seed=20261221 jobs=3 workers=2 steps=6"
+      ],
+      "seed": 20261221,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 14,
+      "notes": [
+        "seed=20261222 jobs=3 workers=2 steps=4"
+      ],
+      "seed": 20261222,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 11,
+      "notes": [
+        "seed=20261223 jobs=3 workers=2 steps=4"
+      ],
+      "seed": 20261223,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 12,
+      "notes": [
+        "seed=20261224 jobs=3 workers=2 steps=4"
+      ],
+      "seed": 20261224,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 13,
+      "notes": [
+        "seed=20261225 jobs=3 workers=2 steps=8"
+      ],
+      "seed": 20261225,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 14,
+      "notes": [
+        "seed=20261226 jobs=3 workers=2 steps=5"
+      ],
+      "seed": 20261226,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 11,
+      "notes": [
+        "seed=20261227 jobs=3 workers=2 steps=5"
+      ],
+      "seed": 20261227,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 17,
+      "notes": [
+        "seed=20261228 jobs=3 workers=2 steps=6"
+      ],
+      "seed": 20261228,
+      "summary": {
+        "job-0001": {
+          "attempt": 3,
+          "effects": 0,
+          "max_attempts": 3,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 3
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 12,
+      "notes": [
+        "seed=20261229 jobs=3 workers=2 steps=6"
+      ],
+      "seed": 20261229,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 27,
+      "notes": [
+        "seed=20261230 jobs=3 workers=2 steps=8"
+      ],
+      "seed": 20261230,
+      "summary": {
+        "job-0001": {
+          "attempt": 3,
+          "effects": 0,
+          "max_attempts": 3,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 3
+        },
+        "job-0002": {
+          "attempt": 3,
+          "effects": 0,
+          "max_attempts": 3,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 3
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 16,
+      "notes": [
+        "seed=20261231 jobs=3 workers=2 steps=8"
+      ],
+      "seed": 20261231,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 11,
+      "notes": [
+        "seed=20261232 jobs=3 workers=2 steps=3"
+      ],
+      "seed": 20261232,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 10,
+      "notes": [
+        "seed=20261233 jobs=3 workers=2 steps=3"
+      ],
+      "seed": 20261233,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 15,
+      "notes": [
+        "seed=20261234 jobs=3 workers=2 steps=7"
+      ],
+      "seed": 20261234,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 3,
+          "effects": 0,
+          "max_attempts": 3,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 3
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 8,
+      "notes": [
+        "seed=20261235 jobs=3 workers=2 steps=4"
+      ],
+      "seed": 20261235,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 14,
+      "notes": [
+        "seed=20261236 jobs=3 workers=2 steps=4"
+      ],
+      "seed": 20261236,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 15,
+      "notes": [
+        "seed=20261237 jobs=3 workers=2 steps=5"
+      ],
+      "seed": 20261237,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 17,
+      "notes": [
+        "seed=20261238 jobs=3 workers=2 steps=7"
+      ],
+      "seed": 20261238,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 3,
+          "effects": 0,
+          "max_attempts": 3,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 3
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 14,
+      "notes": [
+        "seed=20261239 jobs=3 workers=2 steps=5"
+      ],
+      "seed": 20261239,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 16,
+      "notes": [
+        "seed=20261240 jobs=3 workers=2 steps=6"
+      ],
+      "seed": 20261240,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 11,
+      "notes": [
+        "seed=20261241 jobs=3 workers=2 steps=6"
+      ],
+      "seed": 20261241,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 15,
+      "notes": [
+        "seed=20261242 jobs=3 workers=2 steps=6"
+      ],
+      "seed": 20261242,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 3,
+          "effects": 0,
+          "max_attempts": 3,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 3
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 11,
+      "notes": [
+        "seed=20261243 jobs=3 workers=2 steps=6"
+      ],
+      "seed": 20261243,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 17,
+      "notes": [
+        "seed=20261244 jobs=3 workers=2 steps=7"
+      ],
+      "seed": 20261244,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 11,
+      "notes": [
+        "seed=20261245 jobs=3 workers=2 steps=4"
+      ],
+      "seed": 20261245,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 19,
+      "notes": [
+        "seed=20261246 jobs=3 workers=2 steps=6"
+      ],
+      "seed": 20261246,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 3,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 3
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 18,
+      "notes": [
+        "seed=20261247 jobs=3 workers=2 steps=6"
+      ],
+      "seed": 20261247,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 3,
+          "effects": 0,
+          "max_attempts": 3,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 3
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 11,
+      "notes": [
+        "seed=20261248 jobs=3 workers=2 steps=7"
+      ],
+      "seed": 20261248,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 3,
+          "effects": 0,
+          "max_attempts": 3,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 3
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 14,
+      "notes": [
+        "seed=20261249 jobs=3 workers=2 steps=4"
+      ],
+      "seed": 20261249,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 15,
+      "notes": [
+        "seed=20261250 jobs=3 workers=2 steps=5"
+      ],
+      "seed": 20261250,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0003": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 15,
+      "notes": [
+        "seed=20261251 jobs=3 workers=2 steps=5"
+      ],
+      "seed": 20261251,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 13,
+      "notes": [
+        "seed=20261252 jobs=3 workers=2 steps=5"
+      ],
+      "seed": 20261252,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 9,
+      "notes": [
+        "seed=20261253 jobs=3 workers=2 steps=4"
+      ],
+      "seed": 20261253,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 0,
+          "max_attempts": 2,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 8,
+      "notes": [
+        "seed=20261254 jobs=3 workers=2 steps=4"
+      ],
+      "seed": 20261254,
+      "summary": {
+        "job-0001": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        },
+        "job-0002": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 2,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 0,
+          "max_attempts": 1,
+          "outbox": 0,
+          "repaired": false,
+          "state": "DEAD_LETTER",
+          "token": 1
+        }
+      },
+      "violations": []
+    },
+    {
+      "actions_count": 14,
+      "notes": [
+        "seed=20261255 jobs=3 workers=2 steps=5"
+      ],
+      "seed": 20261255,
+      "summary": {
+        "job-0001": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0002": {
+          "attempt": 2,
+          "effects": 1,
+          "max_attempts": 3,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 2
+        },
+        "job-0003": {
+          "attempt": 1,
+          "effects": 1,
+          "max_attempts": 1,
+          "outbox": 1,
+          "repaired": false,
+          "state": "SUCCEEDED",
+          "token": 1
+        }
+      },
+      "violations": []
+    }
+  ],
+  "seed": 20261206,
+  "totals": {
+    "cancelled": 0,
+    "dead_lettered": 50,
+    "effects": 100,
+    "jobs": 150,
+    "outbox": 100,
+    "succeeded": 100
+  },
+  "trials": 50,
+  "trials_with_violations": 0
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:inspectable-systems:trace-envelope:1",
+  "title": "trace-envelope/1",
+  "description": "Canonical versioned trace envelope shared by chronos-lab (scheduler ticks), faultline-queue (database journal rows) and agent-trace-lab (agent execution steps). Only the envelope is unified: each instrument keeps its own event vocabulary, state machine and clock semantics, which must never be conflated. Event records keep the legacy trace-v1 field set (id, source_id, type, clock, status, evidence_ref, label, causal_parent?) byte-identically; order, state, payload and provenance are additive optional fields. Version bumps are deliberate per-repo commits; copies in the three adapter directories are digest-identical and drift is checked by digest. Semantic invariants beyond the structural subset (unique event ids, causal referential integrity, clock and instrument compatibility, full-SHA-1 source revisions, canonical ordering and unexpected-property rejection) are documented in x-semantic-invariants and enforced by validateSemantics() in envelope-validate.mjs. The validator adds the JSON-data layer (finite safe numbers, own-property checks) and the unified validateEnvelope() entry point.",
+  "type": "object",
+  "required": ["schema", "source", "execution", "clock", "events", "summary", "validation"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "trace-envelope/1" },
+    "source": {
+      "type": "object",
+      "required": ["instrument", "revision"],
+      "additionalProperties": false,
+      "description": "Source instrument and the revision it was adapted from.",
+      "properties": {
+        "instrument": { "enum": ["chronos", "faultline", "agent"] },
+        "revision": { "type": "string", "pattern": "^[0-9a-f]{40}$", "description": "Full 40-character lowercase-hex git SHA-1 of the source instrument revision the adapter was generalized and verified against (short or non-hex revisions are rejected)." },
+        "adapter": { "type": "string", "minLength": 1, "description": "Adapter package identity, e.g. @systems-scenarios/chronos-trace@1.1.0." }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "description": "Execution identity within the instrument: a domain-native run identity or a deterministic digest of the adapted execution payload.",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["simulation", "journal-replay", "agent-run", "derived"] },
+        "detail": { "type": "object", "description": "Domain-native execution identity fields (scenario name, fault and state, fixture and seed). Values must be JSON scalars or null." }
+      }
+    },
+    "clock": {
+      "type": "object",
+      "required": ["domain", "semantics"],
+      "additionalProperties": false,
+      "description": "Envelope-level clock semantics. The domain decides what time means; it is never interchangeable across instruments.",
+      "properties": {
+        "domain": { "enum": ["scheduler", "database", "agent"] },
+        "semantics": { "type": "string", "minLength": 1 },
+        "unit": { "type": "string", "minLength": 1 }
+      }
+    },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/event" } },
+    "summary": { "type": "object", "description": "Domain summary preserved from the instrument (misses, counters, effects). Free-form but deterministic for a given input." },
+    "validation": {
+      "type": "object",
+      "required": ["schema", "status", "mapper"],
+      "additionalProperties": false,
+      "description": "Validation and evidence status of the adaptation itself.",
+      "properties": {
+        "schema": { "const": "trace-envelope/1" },
+        "status": { "enum": ["valid", "invalid"] },
+        "mapper": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "string", "description": "Where the underlying evidence lives (fixture, journal record or ledger)." }
+      }
+    }
+  },
+  "x-semantic-invariants": {
+    "note": "Machine-readable summary of the semantic invariants enforced by validateSemantics() in envelope-validate.mjs on top of the structural subset. JSON Schema validators ignore unknown keywords; this block documents what the zero-dependency semantic layer enforces. The invariants are instrument-agnostic by design: they check compatibility, never translate between the three vocabularies or clocks.",
+    "invariants": [
+      { "id": "unique-event-ids", "rule": "Every event id within events is unique." },
+      { "id": "causal-integrity", "rule": "causal_parent references an event id present in this envelope and is strictly causally prior (an earlier canonical position); self-references and cycles are impossible by construction." },
+      { "id": "clock-compatibility", "rule": "The envelope clock domain matches the source instrument (chronos=scheduler, faultline=database, agent=agent); every event source_id equals source.instrument; each event clock carries exactly its domain representation (scheduler: tick; database: sequence plus optional timestamp; agent: step) and no foreign time field." },
+      { "id": "source-revision", "rule": "source.revision is a full 40-character lowercase-hex git SHA-1." },
+      { "id": "canonical-ordering", "rule": "events is non-empty; an event order, when present, equals its array index; the domain clock counter (tick, sequence or step) never decreases along canonical order." },
+      { "id": "unexpected-properties", "rule": "No unexpected properties at any fixed-structure level (envelope, source, execution, clock, validation, event, state); payload, provenance, summary and execution detail remain domain free-form." },
+      { "id": "own-properties", "rule": "Required- and additional-property checks consider own properties only; properties inherited through a prototype chain never satisfy the contract." },
+      { "id": "json-data", "rule": "Every number is finite and every integer a safe integer (|v| <= 9007199254740991); undefined, functions, symbols and cyclic structures are not JSON data; the unified entry point validateEnvelope() runs structural, JSON-data and semantic validation together." }
+    ]
+  },  "$defs": {
+    "event": {
+      "type": "object",
+      "required": ["id", "source_id", "type", "clock", "status", "evidence_ref", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^e[0-9]+$", "description": "Event identity within the envelope." },
+        "order": { "type": "integer", "minimum": 0, "maximum": 9007199254740991, "description": "Position in the envelope event array; together with array order it fixes event ordering." },
+        "source_id": { "enum": ["chronos", "faultline", "agent"] },
+        "type": { "type": "string", "minLength": 1, "description": "Domain-specific event type (scheduler event, journal kind, agent ledger code). Never mapped to a cross-domain vocabulary." },
+        "clock": { "$ref": "#/$defs/clock" },
+        "status": { "enum": ["observed", "violated", "enforced"], "description": "observed: recorded fact. violated: a domain deadline or expectation failed. enforced: a policy or fence actively intervened." },
+        "state": {
+          "type": "object",
+          "required": ["to"],
+          "additionalProperties": false,
+          "description": "Domain state transition carried by this event, emitted only when the instrument exposes one.",
+          "properties": {
+            "from": { "type": ["string", "null"] },
+            "to": { "type": "string", "minLength": 1 }
+          }
+        },
+        "causal_parent": { "type": "string", "pattern": "^e[0-9]+$", "description": "Envelope id of the causally prior event, when the instrument records causality." },
+        "payload": { "type": "object", "description": "Domain payload preserved verbatim (fencing tokens, tool names, task and job coordinates, budget counters)." },
+        "provenance": { "type": "object", "description": "Provenance of the record (ledger hash, journal sequence, evidence citation)." },
+        "evidence_ref": { "type": "integer", "minimum": 0, "maximum": 9007199254740991, "description": "Index of the source record inside the instrument's native export." },
+        "label": { "type": "string" }
+      }
+    },
+    "clock": {
+      "type": "object",
+      "required": ["domain"],
+      "additionalProperties": false,
+      "description": "Event clock. Exactly one time representation per domain: logical ticks (scheduler), database timestamps plus journal sequence (database), or execution step (agent).",
+      "properties": {
+        "domain": { "enum": ["scheduler", "database", "agent"] },
+        "tick": { "type": "integer", "maximum": 9007199254740991, "description": "Chronos logical scheduler tick." },
+        "timestamp": { "type": "string", "minLength": 1, "description": "Faultline database wall-clock timestamp when recorded." },
+        "sequence": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "step": { "type": "integer", "minimum": 0, "maximum": 9007199254740991, "description": "Agent execution step (ledger seq)." }
+      }
+    }
+  }
+}

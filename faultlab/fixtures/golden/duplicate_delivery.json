@@ -1,0 +1,37 @@
+{
+  "jobs": {
+    "job-0001": {
+      "final": {
+        "attempt": 1,
+        "effects": 1,
+        "max_attempts": 3,
+        "outbox": 1,
+        "repaired": false,
+        "state": "SUCCEEDED",
+        "token": 1
+      },
+      "kinds": [
+        "QUEUED",
+        "LEASED",
+        "RUNNING",
+        "OUTBOX_COMMITTED",
+        "EFFECT_RECORDED",
+        "DUPLICATE_SUPPRESSED",
+        "SUCCEEDED",
+        "DUPLICATE_SUPPRESSED"
+      ],
+      "tokens": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "name": "duplicate_delivery",
+  "seed": 20261206
+}

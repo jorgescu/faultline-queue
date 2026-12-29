@@ -1,0 +1,43 @@
+{
+  "jobs": {
+    "job-0001": {
+      "final": {
+        "attempt": 2,
+        "effects": 1,
+        "max_attempts": 3,
+        "outbox": 1,
+        "repaired": false,
+        "state": "SUCCEEDED",
+        "token": 2
+      },
+      "kinds": [
+        "QUEUED",
+        "LEASED",
+        "RUNNING",
+        "DB_DISCONNECT",
+        "LEASE_EXPIRED",
+        "RETRY_WAIT",
+        "LEASED",
+        "RUNNING",
+        "OUTBOX_COMMITTED",
+        "SUCCEEDED",
+        "EFFECT_RECORDED"
+      ],
+      "tokens": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  "name": "db_disconnect",
+  "seed": 20261206
+}

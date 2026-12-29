@@ -1,0 +1,9 @@
+{
+  "broken_model": "NoFenceModel",
+  "correct_model_must_be_clean": true,
+  "expected_violation_families": [
+    "terminal_absorbing"
+  ],
+  "note": "Failing counterexample preserved as a regression fixture: the broken model must trip these invariant families; the correct model must not.",
+  "scenario": "stale_fencing_violation"
+}

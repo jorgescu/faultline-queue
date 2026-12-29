@@ -1,0 +1,35 @@
+{
+  "jobs": {
+    "job-0001": {
+      "final": {
+        "attempt": 1,
+        "effects": 1,
+        "max_attempts": 3,
+        "outbox": 1,
+        "repaired": false,
+        "state": "SUCCEEDED",
+        "token": 1
+      },
+      "kinds": [
+        "QUEUED",
+        "LEASED",
+        "RUNNING",
+        "HEARTBEAT",
+        "OUTBOX_COMMITTED",
+        "SUCCEEDED",
+        "EFFECT_RECORDED"
+      ],
+      "tokens": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "name": "clean_control",
+  "seed": 20261206
+}

@@ -1,0 +1,53 @@
+{
+  "jobs": {
+    "job-0001": {
+      "final": {
+        "attempt": 1,
+        "effects": 1,
+        "max_attempts": 3,
+        "outbox": 1,
+        "repaired": true,
+        "state": "SUCCEEDED",
+        "token": 4
+      },
+      "kinds": [
+        "QUEUED",
+        "LEASED",
+        "RUNNING",
+        "RETRY_WAIT",
+        "LEASED",
+        "RUNNING",
+        "RETRY_WAIT",
+        "LEASED",
+        "RUNNING",
+        "DEAD_LETTER",
+        "REQUEUED",
+        "LEASED",
+        "RUNNING",
+        "OUTBOX_COMMITTED",
+        "SUCCEEDED",
+        "EFFECT_RECORDED"
+      ],
+      "tokens": [
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  },
+  "name": "recovery_partial_execution",
+  "seed": 20261206
+}

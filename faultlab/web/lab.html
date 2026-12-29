@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faultline · Failure laboratory</title>
+<style>
+:root{color-scheme:light;--ink:#172e38;--muted:#415d65;--teal:#086257;--line:#cbd8d6;--sand:#f3f5ef;--accent:#ebf9a9;--bad:#8c2f24;--badbg:#fbe9e5;--good:#16543e;--goodbg:#e4f0e5;--warn:#7a5b13;--warnbg:#faf3d9}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.48 "Inter",system-ui,sans-serif;color:var(--ink);background:var(--sand)}
+header{background:#102e33;color:#f5fbf7;border-bottom:3px solid #9ed5a8}
+.top,main,footer{max-width:1320px;margin:auto;padding:0 clamp(14px,4vw,60px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:61px}
+.top strong{font-size:23px;letter-spacing:-.05em;display:flex;align-items:center;gap:9px}
+.mark{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;background:#d7ee9c;color:#163d34;border-radius:7px}
+.top>span{font-size:14px}
+.eyebrow{font:700 .69rem/1.4 ui-monospace,monospace;letter-spacing:.13em;color:var(--teal);margin:0 0 5px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,4vw,52px);letter-spacing:-.06em;line-height:1.05}
+h2{font-size:1.3rem;letter-spacing:-.04em;line-height:1.2}
+h3{font-size:1rem}
+.intro{margin:30px 0 22px;max-width:80ch}
+.intro p{color:var(--muted);margin-top:8px}
+.badge{display:inline-block;border:1px solid #abc8bd;padding:5px 11px;border-radius:100px;background:var(--goodbg);color:var(--good);font:600 .78rem/1.5 ui-monospace,monospace}
+.badge.bad{border-color:#d8b3ab;background:var(--badbg);color:var(--bad)}
+.badge.warn{border-color:#dcc98a;background:var(--warnbg);color:var(--warn)}
+.layout{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:16px;align-items:start;padding-bottom:30px}
+.work{display:grid;gap:14px;min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:18px;box-shadow:0 3px 8px #18342d07}
+.sectionhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+label{display:block;color:var(--muted);font-size:.84rem;font-weight:650;margin:13px 0 5px}
+select,button{font:inherit}
+select{width:100%;padding:8px 9px;border:1px solid #abbeb9;border-radius:6px;color:var(--ink);background:#fff}
+button{background:#f3f7f4;color:#20483e;border:1px solid #aebfb7;border-radius:6px;padding:8px 12px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #29766a;outline-offset:1px}
+.hint{color:var(--muted);font-size:.86rem;margin-top:8px}
+.mono{font-family:ui-monospace,monospace;font-size:.86rem}
+.scenario-list{display:grid;gap:6px;margin-top:6px}
+.scenario-btn{text-align:left;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.scenario-btn[aria-pressed="true"]{background:#dff0e9;border-color:#29766a;color:#123f37}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.meters>div{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fbfdfa}
+.meters span{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+.meters b{font-size:1.15rem;font-family:ui-monospace,monospace}
+.timeline{overflow-x:auto;padding-bottom:6px}
+.tl-row{display:flex;align-items:center;gap:8px;margin:5px 0;min-width:max-content}
+.tl-label{width:150px;flex:none;font:600 .78rem/1.3 ui-monospace,monospace;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-track{position:relative;height:26px;background:#eef3ee;border:1px solid var(--line);border-radius:6px;flex:1;min-width:520px}
+.tl-seg{position:absolute;top:3px;bottom:3px;border-radius:4px;min-width:3px}
+.tl-seg.crash{background:#e0a99f;border:1px solid #b3543f}
+.tl-seg.work{background:#9ed5c3;border:1px solid #29766a}
+.tl-seg.wait{background:#e9ddae;border:1px solid #b39a3a}
+.tl-cursor{position:absolute;top:-2px;bottom:-2px;width:2px;background:#102e33}
+.tl-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+.tl-legend span{display:inline-flex;align-items:center;gap:5px}
+.swatch{width:13px;height:13px;border-radius:3px;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 .72rem/1.3 ui-monospace,monospace;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+tr.current{background:#f0f7ee}
+tr.recovery td{background:#eef6f1}
+.scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.state-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.chip{display:inline-block;padding:3px 9px;border-radius:100px;font:600 .74rem/1.5 ui-monospace,monospace;border:1px solid var(--line);background:#f5f8f4}
+.chip.on{background:#dff0e9;border-color:#29766a;color:#123f37}
+.chip.on.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.chip.off{color:var(--muted)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compare-col{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fbfdfa}
+.compare-col h3{margin-bottom:8px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.86rem}
+.kv:last-child{border-bottom:none}
+.kv b{font-family:ui-monospace,monospace}
+.diff-same{color:var(--good)}
+.diff-diff{color:var(--bad);font-weight:700}
+.note{background:#fbfdf6;border-left:3px solid #9ed5a8;padding:9px 12px;border-radius:0 6px 6px 0;margin-top:8px;font-size:.86rem;color:var(--muted)}
+.player-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.player-bar output{font:600 .82rem/1.4 ui-monospace,monospace;color:var(--muted);min-width:200px}
+footer{color:var(--muted);font-size:.82rem;padding:18px 0 30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:8px}
+/* Keep the wide journal and worker schedule scrollable within their cards. */
+.work{grid-template-columns:minmax(0,1fr)}
+.card{min-width:0;overflow-wrap:anywhere}
+.compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.player-bar output{min-width:0;max-width:100%}
+@media (max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.compare-grid{grid-template-columns:minmax(0,1fr)}.sectionhead{flex-wrap:wrap}.tl-label{width:110px}}
+@media (max-width:740px){.top{flex-direction:column;align-items:start;gap:5px;padding-block:10px}.top strong{font-size:19px}}
+@media (max-width:420px){.meters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="top"><strong><span class="mark" aria-hidden="true">≋</span> Faultline · Failure laboratory</strong><span id="mode">Offline · deterministic simulation</span></div></header>
+<main>
+<div class="intro">
+<p class="eyebrow">DISTRIBUTED SYSTEMS · FAULT INJECTION</p>
+<h1>Failure laboratory</h1>
+<p id="subtitle">Step through reproducible fault scenarios captured from the deterministic Faultline Queue laboratory. Every panel is derived from the genuine experiment journal — worker timelines, leases, fencing tokens, transaction boundaries, retries, outbox state, injection points and recovery.</p>
+<p class="note" id="guaranteeNote"></p>
+</div>
+<div class="layout">
+<aside class="card">
+<h2>Scenarios</h2>
+<p class="hint">Seeded, reproducible. Select one to load its journal.</p>
+<div class="scenario-list" id="scenarioList" role="group" aria-label="Failure scenarios"></div>
+<label for="compareSel">Compare against</label>
+<select id="compareSel" aria-label="Compare scenario"></select>
+<p class="hint" id="scenarioHint"></p>
+</aside>
+<div class="work">
+<section class="card">
+<div class="sectionhead"><div><p class="eyebrow">SELECTED SCENARIO</p><h2 id="jobTitle">—</h2></div><span class="badge" id="stateBadge">—</span></div>
+<p class="mono" id="scenarioMeta">—</p>
+<div class="meters" id="meters"></div>
+<div class="player-bar" style="margin-top:14px">
+<button id="prevBtn" aria-label="Previous event">← Prev</button>
+<button id="playBtn" aria-label="Play">Play</button>
+<button id="nextBtn" aria-label="Next event">Next →</button>
+<input id="stepRange" type="range" min="0" value="0" aria-label="Step through events">
+<output id="stepOut" aria-live="off">—</output>
+</div>
+<p class="hint" id="stepExplain">Use ← / → to step, Space to play. The cursor moves through the committed journal; panels below reflect the stepped prefix.</p>
+</section>
+<section class="card">
+<div class="sectionhead"><div><p class="eyebrow">WORKER TIMELINES</p><h2>Actor schedule</h2></div></div>
+<div class="timeline" id="timelines"></div>
+<div class="tl-legend"><span><i class="swatch" style="background:#9ed5c3;border:1px solid #29766a"></i>work / claim</span><span><i class="swatch" style="background:#e0a99f;border:1px solid #b3543f"></i>failure injection</span><span><i class="swatch" style="background:#e9ddae;border:1px solid #b39a3a"></i>wait / backoff</span><span><i class="swatch" style="background:#102e33;width:2px"></i>step cursor</span></div>
+</section>
+<section class="card">
+<div class="sectionhead"><div><p class="eyebrow">STATE</p><h2>Queue · lease · fencing · outbox</h2></div></div>
+<div id="statePanels"></div>
+</section>
+<section class="card">
+<div class="sectionhead"><div><p class="eyebrow">JOURNAL</p><h2>Attempt history &amp; transaction boundaries</h2></div><span id="eventCount" class="mono"></span></div>
+<div class="scroll"><table><thead><tr><th>Seq</th><th>Event</th><th>Token</th><th>Boundary</th><th>Detail</th></tr></thead><tbody id="journalBody"></tbody></table></div>
+</section>
+<section class="card">
+<div class="sectionhead"><div><p class="eyebrow">FAULT INJECTION &amp; RECOVERY</p><h2>Injection points and recovery transitions</h2></div></div>
+<div class="compare-grid">
+<div class="compare-col"><h3>Injection points</h3><div id="injections"></div></div>
+<div class="compare-col"><h3>Recovery transitions</h3><div id="recovery"></div></div>
+</div>
+</section>
+<section class="card">
+<div class="sectionhead"><div><p class="eyebrow">INVARIANTS</p><h2>Violation report</h2></div><span class="badge" id="invariantBadge">—</span></div>
+<div id="violations"></div>
+</section>
+<section class="card">
+<div class="sectionhead"><div><p class="eyebrow">SIDE BY SIDE</p><h2 id="compareTitle">Execution comparison</h2></div></div>
+<div class="compare-grid" id="compareGrid"></div>
+<p class="hint" id="compareNote"></p>
+</section>
+<section class="card">
+<div class="sectionhead"><div><p class="eyebrow">COUNTEREXAMPLES</p><h2>Detection-power evidence</h2></div></div>
+<div id="counterexamples"></div>
+</section>
+</div>
+</div>
+</main>
+<footer><span>Faultline failure laboratory · deterministic simulation (not a database)</span><span id="footSeed"></span></footer>
+<script>window.__FAULTLAB_LAB__ = /*__LAB_DATA__*/;</script>
+</body>
+</html>

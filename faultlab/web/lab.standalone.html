@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faultline · Failure laboratory</title>
+<style>
+:root{color-scheme:light;--ink:#172e38;--muted:#415d65;--teal:#086257;--line:#cbd8d6;--sand:#f3f5ef;--accent:#ebf9a9;--bad:#8c2f24;--badbg:#fbe9e5;--good:#16543e;--goodbg:#e4f0e5;--warn:#7a5b13;--warnbg:#faf3d9}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.48 "Inter",system-ui,sans-serif;color:var(--ink);background:var(--sand)}
+header{background:#102e33;color:#f5fbf7;border-bottom:3px solid #9ed5a8}
+.top,main,footer{max-width:1320px;margin:auto;padding:0 clamp(14px,4vw,60px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:61px}
+.top strong{font-size:23px;letter-spacing:-.05em;display:flex;align-items:center;gap:9px}
+.mark{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;background:#d7ee9c;color:#163d34;border-radius:7px}
+.top>span{font-size:14px}
+.eyebrow{font:700 .69rem/1.4 ui-monospace,monospace;letter-spacing:.13em;color:var(--teal);margin:0 0 5px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,4vw,52px);letter-spacing:-.06em;line-height:1.05}
+h2{font-size:1.3rem;letter-spacing:-.04em;line-height:1.2}
+h3{font-size:1rem}
+.intro{margin:30px 0 22px;max-width:80ch}
+.intro p{color:var(--muted);margin-top:8px}
+.badge{display:inline-block;border:1px solid #abc8bd;padding:5px 11px;border-radius:100px;background:var(--goodbg);color:var(--good);font:600 .78rem/1.5 ui-monospace,monospace}
+.badge.bad{border-color:#d8b3ab;background:var(--badbg);color:var(--bad)}
+.badge.warn{border-color:#dcc98a;background:var(--warnbg);color:var(--warn)}
+.layout{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:16px;align-items:start;padding-bottom:30px}
+.work{display:grid;gap:14px;min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:18px;box-shadow:0 3px 8px #18342d07}
+.sectionhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+label{display:block;color:var(--muted);font-size:.84rem;font-weight:650;margin:13px 0 5px}
+select,button{font:inherit}
+select{width:100%;padding:8px 9px;border:1px solid #abbeb9;border-radius:6px;color:var(--ink);background:#fff}
+button{background:#f3f7f4;color:#20483e;border:1px solid #aebfb7;border-radius:6px;padding:8px 12px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #29766a;outline-offset:1px}
+.hint{color:var(--muted);font-size:.86rem;margin-top:8px}
+.mono{font-family:ui-monospace,monospace;font-size:.86rem}
+.scenario-list{display:grid;gap:6px;margin-top:6px}
+.scenario-btn{text-align:left;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.scenario-btn[aria-pressed="true"]{background:#dff0e9;border-color:#29766a;color:#123f37}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.meters>div{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fbfdfa}
+.meters span{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+.meters b{font-size:1.15rem;font-family:ui-monospace,monospace}
+.timeline{overflow-x:auto;padding-bottom:6px}
+.tl-row{display:flex;align-items:center;gap:8px;margin:5px 0;min-width:max-content}
+.tl-label{width:150px;flex:none;font:600 .78rem/1.3 ui-monospace,monospace;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-track{position:relative;height:26px;background:#eef3ee;border:1px solid var(--line);border-radius:6px;flex:1;min-width:520px}
+.tl-seg{position:absolute;top:3px;bottom:3px;border-radius:4px;min-width:3px}
+.tl-seg.crash{background:#e0a99f;border:1px solid #b3543f}
+.tl-seg.work{background:#9ed5c3;border:1px solid #29766a}
+.tl-seg.wait{background:#e9ddae;border:1px solid #b39a3a}
+.tl-cursor{position:absolute;top:-2px;bottom:-2px;width:2px;background:#102e33}
+.tl-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+.tl-legend span{display:inline-flex;align-items:center;gap:5px}
+.swatch{width:13px;height:13px;border-radius:3px;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 .72rem/1.3 ui-monospace,monospace;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+tr.current{background:#f0f7ee}
+tr.recovery td{background:#eef6f1}
+.scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.state-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.chip{display:inline-block;padding:3px 9px;border-radius:100px;font:600 .74rem/1.5 ui-monospace,monospace;border:1px solid var(--line);background:#f5f8f4}
+.chip.on{background:#dff0e9;border-color:#29766a;color:#123f37}
+.chip.on.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.chip.off{color:var(--muted)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compare-col{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fbfdfa}
+.compare-col h3{margin-bottom:8px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.86rem}
+.kv:last-child{border-bottom:none}
+.kv b{font-family:ui-monospace,monospace}
+.diff-same{color:var(--good)}
+.diff-diff{color:var(--bad);font-weight:700}
+.note{background:#fbfdf6;border-left:3px solid #9ed5a8;padding:9px 12px;border-radius:0 6px 6px 0;margin-top:8px;font-size:.86rem;color:var(--muted)}
+.player-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.player-bar output{font:600 .82rem/1.4 ui-monospace,monospace;color:var(--muted);min-width:200px}
+footer{color:var(--muted);font-size:.82rem;padding:18px 0 30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:8px}
+/* Keep the wide journal and worker schedule scrollable within their cards. */
+.work{grid-template-columns:minmax(0,1fr)}
+.card{min-width:0;overflow-wrap:anywhere}
+.compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.player-bar output{min-width:0;max-width:100%}
+@media (max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.compare-grid{grid-template-columns:minmax(0,1fr)}.sectionhead{flex-wrap:wrap}.tl-label{width:110px}}
+@media (max-width:740px){.top{flex-direction:column;align-items:start;gap:5px;padding-block:10px}.top strong{font-size:19px}}
+@media (max-width:420px){.meters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="top"><strong><span class="mark" aria-hidden="true">≋</span> Faultline · Failure laboratory</strong><span id="mode">Offline · deterministic simulation</span></div></header>
+<main>
+<div class="intro">
+<p class="eyebrow">DISTRIBUTED SYSTEMS · FAULT INJECTION</p>
+<h1>Failure laboratory</h1>
+<p id="subtitle">Step through reproducible fault scenarios captured from the deterministic Faultline Queue laboratory. Every panel is derived from the genuine experiment journal — worker timelines, leases, fencing tokens, transaction boundaries, retries, outbox state, injection points and recovery.</p>
+<p class="note" id="guaranteeNote"></p>
+</div>
+<div class="layout">
+<aside class="card">
+<h2>Scenarios</h2>
+<p class="hint">Seeded, reproducible. Select one to load its journal.</p>
+<div class="scenario-list" id="scenarioList" role="group" aria-label="Failure scenarios"></div>
+<label for="compareSel">Compare against</label>
+<select id="compareSel" aria-label="Compare scenario"></select>
+<p class="hint" id="scenarioHint"></p>
+</aside>
+<div class="work">
+<section class="card">
+<div class="sectionhead"><div><p class="eyebrow">SELECTED SCENARIO</p><h2 id="jobTitle">—</h2></div><span class="badge" id="stateBadge">—</span></div>
+<p class="mono" id="scenarioMeta">—</p>
+<div class="meters" id="meters"></div>
+<div class="player-bar" style="margin-top:14px">
+<button id="prevBtn" aria-label="Previous event">← Prev</button>
+<button id="playBtn" aria-label="Play">Play</button>
+<button id="nextBtn" aria-label="Next event">Next →</button>
+<input id="stepRange" type="range" min="0" value="0" aria-label="Step through events">
+<output id="stepOut" aria-live="off">—</output>
+</div>
+<p class="hint" id="stepExplain">Use ← / → to step, Space to play. The cursor moves through the committed journal; panels below reflect the stepped prefix.</p>
+</section>
+<section class="card">
+<div class="sectionhead"><div><p class="eyebrow">WORKER TIMELINES</p><h2>Actor schedule</h2></div></div>
+<div class="timeline" id="timelines"></div>
+<div class="tl-legend"><span><i class="swatch" style="background:#9ed5c3;border:1px solid #29766a"></i>work / claim</span><span><i class="swatch" style="background:#e0a99f;border:1px solid #b3543f"></i>failure injection</span><span><i class="swatch" style="background:#e9ddae;border:1px solid #b39a3a"></i>wait / backoff</span><span><i class="swatch" style="background:#102e33;width:2px"></i>step cursor</span></div>
+</section>
+<section class="card">
+<div class="sectionhead"><div><p class="eyebrow">STATE</p><h2>Queue · lease · fencing · outbox</h2></div></div>
+<div id="statePanels"></div>
+</section>
+<section class="card">
+<div class="sectionhead"><div><p class="eyebrow">JOURNAL</p><h2>Attempt history &amp; transaction boundaries</h2></div><span id="eventCount" class="mono"></span></div>
+<div class="scroll"><table><thead><tr><th>Seq</th><th>Event</th><th>Token</th><th>Boundary</th><th>Detail</th></tr></thead><tbody id="journalBody"></tbody></table></div>
+</section>
+<section class="card">
+<div class="sectionhead"><div><p class="eyebrow">FAULT INJECTION &amp; RECOVERY</p><h2>Injection points and recovery transitions</h2></div></div>
+<div class="compare-grid">
+<div class="compare-col"><h3>Injection points</h3><div id="injections"></div></div>
+<div class="compare-col"><h3>Recovery transitions</h3><div id="recovery"></div></div>
+</div>
+</section>
+<section class="card">
+<div class="sectionhead"><div><p class="eyebrow">INVARIANTS</p><h2>Violation report</h2></div><span class="badge" id="invariantBadge">—</span></div>
+<div id="violations"></div>
+</section>
+<section class="card">
+<div class="sectionhead"><div><p class="eyebrow">SIDE BY SIDE</p><h2 id="compareTitle">Execution comparison</h2></div></div>
+<div class="compare-grid" id="compareGrid"></div>
+<p class="hint" id="compareNote"></p>
+</section>
+<section class="card">
+<div class="sectionhead"><div><p class="eyebrow">COUNTEREXAMPLES</p><h2>Detection-power evidence</h2></div></div>
+<div id="counterexamples"></div>
+</section>
+</div>
+</div>
+</main>
+<footer><span>Faultline failure laboratory · deterministic simulation (not a database)</span><span id="footSeed"></span></footer>
+<script>window.__FAULTLAB_LAB__ = {"execution_mode": "simulation", "guarantee": "at-least-once execution with effect de-duplication (one durable intent and one recorded effect per job); NOT exactly-once delivery \u2014 a worker may execute a job more than once", "simulation_vs_real": "Deterministic model of V001__queue.sql + Worker.java; native Java/PostgreSQL execution (tests/integration.py) is the authoritative path and is BLOCKED without Java 21/Maven/PostgreSQL/Docker.", "seed": 20261206, "scenarios": {"clean_control": {"name": "clean_control", "notes": [], "quiesced": true, "expectations_met": true, "workers": ["worker-clean", "recipient"], "timelines": {"worker-clean": [{"actor": "worker-clean", "job": "job-0001", "op": "claim", "t": 0, "token": 1}, {"actor": "worker-clean", "job": "job-0001", "op": "heartbeat", "t": 549, "token": 1}, {"actor": "worker-clean", "job": "job-0001", "op": "ack", "t": 900, "token": 1}], "recipient": [{"actor": "recipient", "delivered": 1, "job": null, "op": "deliver-pump", "t": 900}]}, "jobs": {"job-0001": {"final": {"attempt": 1, "effects": 1, "max_attempts": 3, "outbox": 1, "repaired": false, "state": "SUCCEEDED", "token": 1}, "injections": [], "recovery": [{"seq": 6, "at": 900, "kind": "SUCCEEDED", "token": 1, "detail": "Worker acknowledged the durable intent", "note": "Recovery complete: the job was acknowledged."}, {"seq": 7, "at": 900, "kind": "EFFECT_RECORDED", "token": 1, "detail": "Recipient checked its unique inbox key", "note": "Recovery: the recipient recorded the effect for the committed intent."}], "tx_boundaries": [{"seq": 3, "at": 0, "kind": "RUNNING", "token": 1, "boundary": "open"}, {"seq": 5, "at": 900, "kind": "OUTBOX_COMMITTED", "token": 1, "boundary": "commit"}], "retry_points": [{"seq": 2, "at": 0, "token": 1, "attempt": 0}], "lease_state": [{"seq": 2, "at": 0, "kind": "LEASED", "token": 1}, {"seq": 4, "at": 549, "kind": "HEARTBEAT", "token": 1}], "outbox_effect_state": [{"seq": 5, "at": 900, "kind": "OUTBOX_COMMITTED", "token": 1}, {"seq": 7, "at": 900, "kind": "EFFECT_RECORDED", "token": 1}]}}, "journals": {"job-0001": [{"at": 0, "detail": "Producer submitted a job", "job_id": "job-0001", "kind": "QUEUED", "seq": 1, "token": 0}, {"at": 0, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 2, "token": 1}, {"at": 0, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 3, "token": 1}, {"at": 549, "detail": "Lease extended by the current owner", "job_id": "job-0001", "kind": "HEARTBEAT", "seq": 4, "token": 1}, {"at": 900, "detail": "One durable intent per job", "job_id": "job-0001", "kind": "OUTBOX_COMMITTED", "seq": 5, "token": 1}, {"at": 900, "detail": "Worker acknowledged the durable intent", "job_id": "job-0001", "kind": "SUCCEEDED", "seq": 6, "token": 1}, {"at": 900, "detail": "Recipient checked its unique inbox key", "job_id": "job-0001", "kind": "EFFECT_RECORDED", "seq": 7, "token": 1}]}, "violations": [], "injection_points": [], "recovery_transitions": []}, "crash_after_commit_before_ack": {"name": "crash_after_commit_before_ack", "notes": ["Two attempts produced one durable intent and one effect (the README's headline guarantee)."], "quiesced": true, "expectations_met": true, "workers": ["clock", "worker-cacba-1", "worker-cacba-2"], "timelines": {"clock": [{"actor": "clock", "job": "job-0001", "op": "wait-backoff", "t": 606, "until": 606}], "worker-cacba-1": [{"actor": "worker-cacba-1", "job": "job-0001", "op": "claim", "t": 0, "token": 1}, {"actor": "worker-cacba-1", "job": "job-0001", "op": "crash-after-commit", "t": 10, "token": 1}], "worker-cacba-2": [{"actor": "worker-cacba-2", "job": "job-0001", "op": "claim", "t": 606, "token": 2}, {"actor": "worker-cacba-2", "job": "job-0001", "op": "ack", "t": 616, "token": 2}]}, "jobs": {"job-0001": {"final": {"attempt": 2, "effects": 1, "max_attempts": 3, "outbox": 1, "repaired": false, "state": "SUCCEEDED", "token": 2}, "injections": [{"seq": 5, "at": 10, "kind": "CRASH_WINDOW", "token": 1, "detail": "Intent committed; worker exits before acknowledgment", "note": "Injected crash: the worker died after the intent committed but before the acknowledgement."}, {"seq": 6, "at": 561, "kind": "LEASE_EXPIRED", "token": 1, "detail": "DB time exceeded the lease", "note": "Injected/observed lease expiry: the lease lapsed before the acknowledgement reached the queue."}], "recovery": [{"seq": 8, "at": 561, "kind": "EFFECT_RECORDED", "token": 1, "detail": "Recipient checked its unique inbox key", "note": "Recovery: the recipient recorded the effect for the committed intent."}, {"seq": 11, "at": 616, "kind": "OUTBOX_REUSED", "token": 2, "detail": "One durable intent per job", "note": "Recovery: the retry discovered the already-committed intent instead of writing a second one."}, {"seq": 12, "at": 616, "kind": "SUCCEEDED", "token": 2, "detail": "Worker acknowledged the durable intent", "note": "Recovery complete: the job was acknowledged."}], "tx_boundaries": [{"seq": 3, "at": 0, "kind": "RUNNING", "token": 1, "boundary": "open"}, {"seq": 4, "at": 10, "kind": "OUTBOX_COMMITTED", "token": 1, "boundary": "commit"}, {"seq": 10, "at": 606, "kind": "RUNNING", "token": 2, "boundary": "open"}, {"seq": 11, "at": 616, "kind": "OUTBOX_REUSED", "token": 2, "boundary": "commit"}], "retry_points": [{"seq": 2, "at": 0, "token": 1, "attempt": 0}, {"seq": 9, "at": 606, "token": 2, "attempt": 1}], "lease_state": [{"seq": 2, "at": 0, "kind": "LEASED", "token": 1}, {"seq": 6, "at": 561, "kind": "LEASE_EXPIRED", "token": 1}, {"seq": 9, "at": 606, "kind": "LEASED", "token": 2}], "outbox_effect_state": [{"seq": 4, "at": 10, "kind": "OUTBOX_COMMITTED", "token": 1}, {"seq": 8, "at": 561, "kind": "EFFECT_RECORDED", "token": 1}, {"seq": 11, "at": 616, "kind": "OUTBOX_REUSED", "token": 2}]}}, "journals": {"job-0001": [{"at": 0, "detail": "Producer submitted a job", "job_id": "job-0001", "kind": "QUEUED", "seq": 1, "token": 0}, {"at": 0, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 2, "token": 1}, {"at": 0, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 3, "token": 1}, {"at": 10, "detail": "One durable intent per job", "job_id": "job-0001", "kind": "OUTBOX_COMMITTED", "seq": 4, "token": 1}, {"at": 10, "detail": "Intent committed; worker exits before acknowledgment", "job_id": "job-0001", "kind": "CRASH_WINDOW", "seq": 5, "token": 1}, {"at": 561, "detail": "DB time exceeded the lease", "job_id": "job-0001", "kind": "LEASE_EXPIRED", "seq": 6, "token": 1}, {"at": 561, "detail": "Expired lease \u00b7 backoff 45 ms", "job_id": "job-0001", "kind": "RETRY_WAIT", "seq": 7, "token": 1}, {"at": 561, "detail": "Recipient checked its unique inbox key", "job_id": "job-0001", "kind": "EFFECT_RECORDED", "seq": 8, "token": 1}, {"at": 606, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 9, "token": 2}, {"at": 606, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 10, "token": 2}, {"at": 616, "detail": "One durable intent per job", "job_id": "job-0001", "kind": "OUTBOX_REUSED", "seq": 11, "token": 2}, {"at": 616, "detail": "Worker acknowledged the durable intent", "job_id": "job-0001", "kind": "SUCCEEDED", "seq": 12, "token": 2}]}, "violations": [], "injection_points": [{"job": "job-0001", "actor": "worker-cacba-1", "op": "crash-after-commit", "t": 10, "token": 1}], "recovery_transitions": []}, "crash_before_commit": {"name": "crash_before_commit", "notes": ["The crashed token's OUTBOX_COMMITTED never persisted; only the CRASH_WINDOW mark (its own transaction) did."], "quiesced": true, "expectations_met": true, "workers": ["clock", "worker-cbc-1", "worker-cbc-2", "recipient"], "timelines": {"clock": [{"actor": "clock", "job": "job-0001", "op": "wait-backoff", "t": 606, "until": 606}], "worker-cbc-1": [{"actor": "worker-cbc-1", "job": "job-0001", "op": "claim", "t": 0, "token": 1}, {"actor": "worker-cbc-1", "job": "job-0001", "op": "crash-before-commit", "t": 10, "token": 1}], "worker-cbc-2": [{"actor": "worker-cbc-2", "job": "job-0001", "op": "claim", "t": 606, "token": 2}, {"actor": "worker-cbc-2", "job": "job-0001", "op": "ack", "t": 616, "token": 2}], "recipient": [{"actor": "recipient", "delivered": 1, "job": null, "op": "deliver-pump", "t": 616}]}, "jobs": {"job-0001": {"final": {"attempt": 2, "effects": 1, "max_attempts": 3, "outbox": 1, "repaired": false, "state": "SUCCEEDED", "token": 2}, "injections": [{"seq": 4, "at": 0, "kind": "CRASH_WINDOW", "token": 1, "detail": "Intent transaction will end before commit", "note": "Injected crash: the worker died after the intent committed but before the acknowledgement."}, {"seq": 5, "at": 561, "kind": "LEASE_EXPIRED", "token": 1, "detail": "DB time exceeded the lease", "note": "Injected/observed lease expiry: the lease lapsed before the acknowledgement reached the queue."}], "recovery": [{"seq": 10, "at": 616, "kind": "SUCCEEDED", "token": 2, "detail": "Worker acknowledged the durable intent", "note": "Recovery complete: the job was acknowledged."}, {"seq": 11, "at": 616, "kind": "EFFECT_RECORDED", "token": 2, "detail": "Recipient checked its unique inbox key", "note": "Recovery: the recipient recorded the effect for the committed intent."}], "tx_boundaries": [{"seq": 3, "at": 0, "kind": "RUNNING", "token": 1, "boundary": "open"}, {"seq": 8, "at": 606, "kind": "RUNNING", "token": 2, "boundary": "open"}, {"seq": 9, "at": 616, "kind": "OUTBOX_COMMITTED", "token": 2, "boundary": "commit"}], "retry_points": [{"seq": 2, "at": 0, "token": 1, "attempt": 0}, {"seq": 7, "at": 606, "token": 2, "attempt": 1}], "lease_state": [{"seq": 2, "at": 0, "kind": "LEASED", "token": 1}, {"seq": 5, "at": 561, "kind": "LEASE_EXPIRED", "token": 1}, {"seq": 7, "at": 606, "kind": "LEASED", "token": 2}], "outbox_effect_state": [{"seq": 9, "at": 616, "kind": "OUTBOX_COMMITTED", "token": 2}, {"seq": 11, "at": 616, "kind": "EFFECT_RECORDED", "token": 2}]}}, "journals": {"job-0001": [{"at": 0, "detail": "Producer submitted a job", "job_id": "job-0001", "kind": "QUEUED", "seq": 1, "token": 0}, {"at": 0, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 2, "token": 1}, {"at": 0, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 3, "token": 1}, {"at": 0, "detail": "Intent transaction will end before commit", "job_id": "job-0001", "kind": "CRASH_WINDOW", "seq": 4, "token": 1}, {"at": 561, "detail": "DB time exceeded the lease", "job_id": "job-0001", "kind": "LEASE_EXPIRED", "seq": 5, "token": 1}, {"at": 561, "detail": "Expired lease \u00b7 backoff 45 ms", "job_id": "job-0001", "kind": "RETRY_WAIT", "seq": 6, "token": 1}, {"at": 606, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 7, "token": 2}, {"at": 606, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 8, "token": 2}, {"at": 616, "detail": "One durable intent per job", "job_id": "job-0001", "kind": "OUTBOX_COMMITTED", "seq": 9, "token": 2}, {"at": 616, "detail": "Worker acknowledged the durable intent", "job_id": "job-0001", "kind": "SUCCEEDED", "seq": 10, "token": 2}, {"at": 616, "detail": "Recipient checked its unique inbox key", "job_id": "job-0001", "kind": "EFFECT_RECORDED", "seq": 11, "token": 2}]}, "violations": [], "injection_points": [{"job": "job-0001", "actor": "worker-cbc-1", "op": "crash-before-commit", "t": 10, "token": 1}], "recovery_transitions": []}, "db_disconnect": {"name": "db_disconnect", "notes": [], "quiesced": true, "expectations_met": true, "workers": ["clock", "worker-disc-1", "worker-disc-2", "recipient"], "timelines": {"clock": [{"actor": "clock", "job": "job-0001", "op": "wait-backoff", "t": 606, "until": 606}], "worker-disc-1": [{"actor": "worker-disc-1", "job": "job-0001", "op": "claim", "t": 0, "token": 1}, {"actor": "worker-disc-1", "job": "job-0001", "op": "db-disconnect", "t": 10, "token": 1}], "worker-disc-2": [{"actor": "worker-disc-2", "job": "job-0001", "op": "claim", "t": 606, "token": 2}, {"actor": "worker-disc-2", "job": "job-0001", "op": "ack", "t": 616, "token": 2}], "recipient": [{"actor": "recipient", "delivered": 1, "job": null, "op": "deliver-pump", "t": 616}]}, "jobs": {"job-0001": {"final": {"attempt": 2, "effects": 1, "max_attempts": 3, "outbox": 1, "repaired": false, "state": "SUCCEEDED", "token": 2}, "injections": [{"seq": 4, "at": 0, "kind": "DB_DISCONNECT", "token": 1, "detail": "Intent transaction will end before commit", "note": "Injected connection loss inside the intent transaction."}, {"seq": 5, "at": 561, "kind": "LEASE_EXPIRED", "token": 1, "detail": "DB time exceeded the lease", "note": "Injected/observed lease expiry: the lease lapsed before the acknowledgement reached the queue."}], "recovery": [{"seq": 10, "at": 616, "kind": "SUCCEEDED", "token": 2, "detail": "Worker acknowledged the durable intent", "note": "Recovery complete: the job was acknowledged."}, {"seq": 11, "at": 616, "kind": "EFFECT_RECORDED", "token": 2, "detail": "Recipient checked its unique inbox key", "note": "Recovery: the recipient recorded the effect for the committed intent."}], "tx_boundaries": [{"seq": 3, "at": 0, "kind": "RUNNING", "token": 1, "boundary": "open"}, {"seq": 8, "at": 606, "kind": "RUNNING", "token": 2, "boundary": "open"}, {"seq": 9, "at": 616, "kind": "OUTBOX_COMMITTED", "token": 2, "boundary": "commit"}], "retry_points": [{"seq": 2, "at": 0, "token": 1, "attempt": 0}, {"seq": 7, "at": 606, "token": 2, "attempt": 1}], "lease_state": [{"seq": 2, "at": 0, "kind": "LEASED", "token": 1}, {"seq": 5, "at": 561, "kind": "LEASE_EXPIRED", "token": 1}, {"seq": 7, "at": 606, "kind": "LEASED", "token": 2}], "outbox_effect_state": [{"seq": 9, "at": 616, "kind": "OUTBOX_COMMITTED", "token": 2}, {"seq": 11, "at": 616, "kind": "EFFECT_RECORDED", "token": 2}]}}, "journals": {"job-0001": [{"at": 0, "detail": "Producer submitted a job", "job_id": "job-0001", "kind": "QUEUED", "seq": 1, "token": 0}, {"at": 0, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 2, "token": 1}, {"at": 0, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 3, "token": 1}, {"at": 0, "detail": "Intent transaction will end before commit", "job_id": "job-0001", "kind": "DB_DISCONNECT", "seq": 4, "token": 1}, {"at": 561, "detail": "DB time exceeded the lease", "job_id": "job-0001", "kind": "LEASE_EXPIRED", "seq": 5, "token": 1}, {"at": 561, "detail": "Expired lease \u00b7 backoff 45 ms", "job_id": "job-0001", "kind": "RETRY_WAIT", "seq": 6, "token": 1}, {"at": 606, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 7, "token": 2}, {"at": 606, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 8, "token": 2}, {"at": 616, "detail": "One durable intent per job", "job_id": "job-0001", "kind": "OUTBOX_COMMITTED", "seq": 9, "token": 2}, {"at": 616, "detail": "Worker acknowledged the durable intent", "job_id": "job-0001", "kind": "SUCCEEDED", "seq": 10, "token": 2}, {"at": 616, "detail": "Recipient checked its unique inbox key", "job_id": "job-0001", "kind": "EFFECT_RECORDED", "seq": 11, "token": 2}]}, "violations": [], "injection_points": [], "recovery_transitions": []}, "duplicate_delivery": {"name": "duplicate_delivery", "notes": ["Three delivery calls (two in-attempt, one post-ack) collapse to one EFFECT_RECORDED."], "quiesced": true, "expectations_met": true, "workers": ["worker-dup"], "timelines": {"worker-dup": [{"actor": "worker-dup", "job": "job-0001", "op": "claim", "t": 0, "token": 1}, {"actor": "worker-dup", "job": "job-0001", "op": "duplicate-delivery", "t": 10, "token": 1}, {"actor": "worker-dup", "job": "job-0001", "op": "ack", "t": 10, "token": 1}]}, "jobs": {"job-0001": {"final": {"attempt": 1, "effects": 1, "max_attempts": 3, "outbox": 1, "repaired": false, "state": "SUCCEEDED", "token": 1}, "injections": [], "recovery": [{"seq": 5, "at": 10, "kind": "EFFECT_RECORDED", "token": 1, "detail": "Recipient checked its unique inbox key", "note": "Recovery: the recipient recorded the effect for the committed intent."}, {"seq": 7, "at": 10, "kind": "SUCCEEDED", "token": 1, "detail": "Worker acknowledged the durable intent", "note": "Recovery complete: the job was acknowledged."}], "tx_boundaries": [{"seq": 3, "at": 0, "kind": "RUNNING", "token": 1, "boundary": "open"}, {"seq": 4, "at": 10, "kind": "OUTBOX_COMMITTED", "token": 1, "boundary": "commit"}], "retry_points": [{"seq": 2, "at": 0, "token": 1, "attempt": 0}], "lease_state": [{"seq": 2, "at": 0, "kind": "LEASED", "token": 1}], "outbox_effect_state": [{"seq": 4, "at": 10, "kind": "OUTBOX_COMMITTED", "token": 1}, {"seq": 5, "at": 10, "kind": "EFFECT_RECORDED", "token": 1}, {"seq": 6, "at": 10, "kind": "DUPLICATE_SUPPRESSED", "token": 1}, {"seq": 8, "at": 10, "kind": "DUPLICATE_SUPPRESSED", "token": 1}]}}, "journals": {"job-0001": [{"at": 0, "detail": "Producer submitted a job", "job_id": "job-0001", "kind": "QUEUED", "seq": 1, "token": 0}, {"at": 0, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 2, "token": 1}, {"at": 0, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 3, "token": 1}, {"at": 10, "detail": "One durable intent per job", "job_id": "job-0001", "kind": "OUTBOX_COMMITTED", "seq": 4, "token": 1}, {"at": 10, "detail": "Recipient checked its unique inbox key", "job_id": "job-0001", "kind": "EFFECT_RECORDED", "seq": 5, "token": 1}, {"at": 10, "detail": "Recipient checked its unique inbox key", "job_id": "job-0001", "kind": "DUPLICATE_SUPPRESSED", "seq": 6, "token": 1}, {"at": 10, "detail": "Worker acknowledged the durable intent", "job_id": "job-0001", "kind": "SUCCEEDED", "seq": 7, "token": 1}, {"at": 10, "detail": "Recipient checked its unique inbox key", "job_id": "job-0001", "kind": "DUPLICATE_SUPPRESSED", "seq": 8, "token": 1}]}, "violations": [], "injection_points": [], "recovery_transitions": []}, "lease_expiry": {"name": "lease_expiry", "notes": [], "quiesced": true, "expectations_met": true, "workers": ["clock", "worker-timeout-1", "worker-timeout-2", "recipient"], "timelines": {"clock": [{"actor": "clock", "job": "job-0001", "op": "wait-backoff", "t": 596, "until": 596}], "worker-timeout-1": [{"actor": "worker-timeout-1", "job": "job-0001", "op": "claim", "t": 0, "token": 1}, {"actor": "worker-timeout-1", "job": "job-0001", "op": "timeout-marked", "t": 0, "token": 1}], "worker-timeout-2": [{"actor": "worker-timeout-2", "job": "job-0001", "op": "claim", "t": 596, "token": 2}, {"actor": "worker-timeout-2", "job": "job-0001", "op": "ack", "t": 606, "token": 2}], "recipient": [{"actor": "recipient", "delivered": 1, "job": null, "op": "deliver-pump", "t": 606}]}, "jobs": {"job-0001": {"final": {"attempt": 2, "effects": 1, "max_attempts": 3, "outbox": 1, "repaired": false, "state": "SUCCEEDED", "token": 2}, "injections": [{"seq": 5, "at": 551, "kind": "LEASE_EXPIRED", "token": 1, "detail": "DB time exceeded the lease", "note": "Injected/observed lease expiry: the lease lapsed before the acknowledgement reached the queue."}], "recovery": [{"seq": 10, "at": 606, "kind": "SUCCEEDED", "token": 2, "detail": "Worker acknowledged the durable intent", "note": "Recovery complete: the job was acknowledged."}, {"seq": 11, "at": 606, "kind": "EFFECT_RECORDED", "token": 2, "detail": "Recipient checked its unique inbox key", "note": "Recovery: the recipient recorded the effect for the committed intent."}], "tx_boundaries": [{"seq": 3, "at": 0, "kind": "RUNNING", "token": 1, "boundary": "open"}, {"seq": 8, "at": 596, "kind": "RUNNING", "token": 2, "boundary": "open"}, {"seq": 9, "at": 606, "kind": "OUTBOX_COMMITTED", "token": 2, "boundary": "commit"}], "retry_points": [{"seq": 2, "at": 0, "token": 1, "attempt": 0}, {"seq": 7, "at": 596, "token": 2, "attempt": 1}], "lease_state": [{"seq": 2, "at": 0, "kind": "LEASED", "token": 1}, {"seq": 4, "at": 0, "kind": "TIMEOUT", "token": 1}, {"seq": 5, "at": 551, "kind": "LEASE_EXPIRED", "token": 1}, {"seq": 7, "at": 596, "kind": "LEASED", "token": 2}], "outbox_effect_state": [{"seq": 9, "at": 606, "kind": "OUTBOX_COMMITTED", "token": 2}, {"seq": 11, "at": 606, "kind": "EFFECT_RECORDED", "token": 2}]}}, "journals": {"job-0001": [{"at": 0, "detail": "Producer submitted a job", "job_id": "job-0001", "kind": "QUEUED", "seq": 1, "token": 0}, {"at": 0, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 2, "token": 1}, {"at": 0, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 3, "token": 1}, {"at": 0, "detail": "Worker stopped renewing its lease", "job_id": "job-0001", "kind": "TIMEOUT", "seq": 4, "token": 1}, {"at": 551, "detail": "DB time exceeded the lease", "job_id": "job-0001", "kind": "LEASE_EXPIRED", "seq": 5, "token": 1}, {"at": 551, "detail": "Expired lease \u00b7 backoff 45 ms", "job_id": "job-0001", "kind": "RETRY_WAIT", "seq": 6, "token": 1}, {"at": 596, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 7, "token": 2}, {"at": 596, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 8, "token": 2}, {"at": 606, "detail": "One durable intent per job", "job_id": "job-0001", "kind": "OUTBOX_COMMITTED", "seq": 9, "token": 2}, {"at": 606, "detail": "Worker acknowledged the durable intent", "job_id": "job-0001", "kind": "SUCCEEDED", "seq": 10, "token": 2}, {"at": 606, "detail": "Recipient checked its unique inbox key", "job_id": "job-0001", "kind": "EFFECT_RECORDED", "seq": 11, "token": 2}]}, "violations": [], "injection_points": [], "recovery_transitions": []}, "outbox_replay": {"name": "outbox_replay", "notes": ["Submission replay and intent replay are distinct mechanisms; both keep one intent and one effect."], "quiesced": true, "expectations_met": true, "workers": ["clock", "worker-replay-1", "worker-replay-2"], "timelines": {"clock": [{"actor": "clock", "job": "job-0001", "op": "wait-backoff", "t": 606, "until": 606}], "worker-replay-1": [{"actor": "worker-replay-1", "job": "job-0001", "op": "claim", "t": 0, "token": 1}, {"actor": "worker-replay-1", "job": "job-0001", "op": "crash-after-commit", "t": 10, "token": 1}], "worker-replay-2": [{"actor": "worker-replay-2", "job": "job-0001", "op": "claim", "t": 606, "token": 2}, {"actor": "worker-replay-2", "job": "job-0001", "op": "ack", "t": 616, "token": 2}]}, "jobs": {"job-0001": {"final": {"attempt": 2, "effects": 1, "max_attempts": 3, "outbox": 1, "repaired": false, "state": "SUCCEEDED", "token": 2}, "injections": [{"seq": 5, "at": 10, "kind": "CRASH_WINDOW", "token": 1, "detail": "Intent committed; worker exits before acknowledgment", "note": "Injected crash: the worker died after the intent committed but before the acknowledgement."}, {"seq": 6, "at": 561, "kind": "LEASE_EXPIRED", "token": 1, "detail": "DB time exceeded the lease", "note": "Injected/observed lease expiry: the lease lapsed before the acknowledgement reached the queue."}], "recovery": [{"seq": 8, "at": 561, "kind": "EFFECT_RECORDED", "token": 1, "detail": "Recipient checked its unique inbox key", "note": "Recovery: the recipient recorded the effect for the committed intent."}, {"seq": 11, "at": 616, "kind": "OUTBOX_REUSED", "token": 2, "detail": "One durable intent per job", "note": "Recovery: the retry discovered the already-committed intent instead of writing a second one."}, {"seq": 12, "at": 616, "kind": "SUCCEEDED", "token": 2, "detail": "Worker acknowledged the durable intent", "note": "Recovery complete: the job was acknowledged."}], "tx_boundaries": [{"seq": 3, "at": 0, "kind": "RUNNING", "token": 1, "boundary": "open"}, {"seq": 4, "at": 10, "kind": "OUTBOX_COMMITTED", "token": 1, "boundary": "commit"}, {"seq": 10, "at": 606, "kind": "RUNNING", "token": 2, "boundary": "open"}, {"seq": 11, "at": 616, "kind": "OUTBOX_REUSED", "token": 2, "boundary": "commit"}], "retry_points": [{"seq": 2, "at": 0, "token": 1, "attempt": 0}, {"seq": 9, "at": 606, "token": 2, "attempt": 1}], "lease_state": [{"seq": 2, "at": 0, "kind": "LEASED", "token": 1}, {"seq": 6, "at": 561, "kind": "LEASE_EXPIRED", "token": 1}, {"seq": 9, "at": 606, "kind": "LEASED", "token": 2}], "outbox_effect_state": [{"seq": 4, "at": 10, "kind": "OUTBOX_COMMITTED", "token": 1}, {"seq": 8, "at": 561, "kind": "EFFECT_RECORDED", "token": 1}, {"seq": 11, "at": 616, "kind": "OUTBOX_REUSED", "token": 2}]}}, "journals": {"job-0001": [{"at": 0, "detail": "Producer submitted a job", "job_id": "job-0001", "kind": "QUEUED", "seq": 1, "token": 0}, {"at": 0, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 2, "token": 1}, {"at": 0, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 3, "token": 1}, {"at": 10, "detail": "One durable intent per job", "job_id": "job-0001", "kind": "OUTBOX_COMMITTED", "seq": 4, "token": 1}, {"at": 10, "detail": "Intent committed; worker exits before acknowledgment", "job_id": "job-0001", "kind": "CRASH_WINDOW", "seq": 5, "token": 1}, {"at": 561, "detail": "DB time exceeded the lease", "job_id": "job-0001", "kind": "LEASE_EXPIRED", "seq": 6, "token": 1}, {"at": 561, "detail": "Expired lease \u00b7 backoff 45 ms", "job_id": "job-0001", "kind": "RETRY_WAIT", "seq": 7, "token": 1}, {"at": 561, "detail": "Recipient checked its unique inbox key", "job_id": "job-0001", "kind": "EFFECT_RECORDED", "seq": 8, "token": 1}, {"at": 606, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 9, "token": 2}, {"at": 606, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 10, "token": 2}, {"at": 616, "detail": "One durable intent per job", "job_id": "job-0001", "kind": "OUTBOX_REUSED", "seq": 11, "token": 2}, {"at": 616, "detail": "Worker acknowledged the durable intent", "job_id": "job-0001", "kind": "SUCCEEDED", "seq": 12, "token": 2}]}, "violations": [], "injection_points": [{"job": "job-0001", "actor": "worker-replay-1", "op": "crash-after-commit", "t": 10, "token": 1}], "recovery_transitions": []}, "recovery_partial_execution": {"name": "recovery_partial_execution", "notes": ["Dead-lettered after 3 poison attempts (DEAD_LETTER), repaired, then succeeded on token 4."], "quiesced": true, "expectations_met": true, "workers": ["clock", "worker-poison-1", "worker-poison-2", "worker-poison-3", "worker-repair", "recipient"], "timelines": {"clock": [{"actor": "clock", "job": "job-0001", "op": "wait-backoff", "t": 45, "until": 45}, {"actor": "clock", "job": "job-0001", "op": "wait-backoff", "t": 140, "until": 140}], "worker-poison-1": [{"actor": "worker-poison-1", "job": "job-0001", "op": "claim", "t": 0, "token": 1}, {"actor": "worker-poison-1", "job": "job-0001", "op": "poison-rejected", "t": 0, "token": 1}], "worker-poison-2": [{"actor": "worker-poison-2", "job": "job-0001", "op": "claim", "t": 45, "token": 2}, {"actor": "worker-poison-2", "job": "job-0001", "op": "poison-rejected", "t": 45, "token": 2}], "worker-poison-3": [{"actor": "worker-poison-3", "job": "job-0001", "op": "claim", "t": 140, "token": 3}, {"actor": "worker-poison-3", "job": "job-0001", "op": "poison-rejected", "t": 140, "token": 3}], "worker-repair": [{"actor": "worker-repair", "job": "job-0001", "op": "claim", "t": 140, "token": 4}, {"actor": "worker-repair", "job": "job-0001", "op": "ack", "t": 150, "token": 4}], "recipient": [{"actor": "recipient", "delivered": 1, "job": null, "op": "deliver-pump", "t": 150}]}, "jobs": {"job-0001": {"final": {"attempt": 1, "effects": 1, "max_attempts": 3, "outbox": 1, "repaired": true, "state": "SUCCEEDED", "token": 4}, "injections": [{"seq": 10, "at": 140, "kind": "DEAD_LETTER", "token": 3, "detail": "Poison payload rejected \u00b7 retry budget exhausted", "note": "Retry budget exhausted \u2014 the failure path dead-lettered the job."}], "recovery": [{"seq": 15, "at": 150, "kind": "SUCCEEDED", "token": 4, "detail": "Worker acknowledged the durable intent", "note": "Recovery complete: the job was acknowledged."}, {"seq": 16, "at": 150, "kind": "EFFECT_RECORDED", "token": 4, "detail": "Recipient checked its unique inbox key", "note": "Recovery: the recipient recorded the effect for the committed intent."}], "tx_boundaries": [{"seq": 3, "at": 0, "kind": "RUNNING", "token": 1, "boundary": "open"}, {"seq": 6, "at": 45, "kind": "RUNNING", "token": 2, "boundary": "open"}, {"seq": 9, "at": 140, "kind": "RUNNING", "token": 3, "boundary": "open"}, {"seq": 13, "at": 140, "kind": "RUNNING", "token": 4, "boundary": "open"}, {"seq": 14, "at": 150, "kind": "OUTBOX_COMMITTED", "token": 4, "boundary": "commit"}], "retry_points": [{"seq": 2, "at": 0, "token": 1, "attempt": 0}, {"seq": 5, "at": 45, "token": 2, "attempt": 1}, {"seq": 8, "at": 140, "token": 3, "attempt": 2}, {"seq": 12, "at": 140, "token": 4, "attempt": 3}], "lease_state": [{"seq": 2, "at": 0, "kind": "LEASED", "token": 1}, {"seq": 5, "at": 45, "kind": "LEASED", "token": 2}, {"seq": 8, "at": 140, "kind": "LEASED", "token": 3}, {"seq": 12, "at": 140, "kind": "LEASED", "token": 4}], "outbox_effect_state": [{"seq": 14, "at": 150, "kind": "OUTBOX_COMMITTED", "token": 4}, {"seq": 16, "at": 150, "kind": "EFFECT_RECORDED", "token": 4}]}}, "journals": {"job-0001": [{"at": 0, "detail": "Producer submitted a job", "job_id": "job-0001", "kind": "QUEUED", "seq": 1, "token": 0}, {"at": 0, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 2, "token": 1}, {"at": 0, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 3, "token": 1}, {"at": 0, "detail": "Poison payload rejected \u00b7 backoff 45 ms", "job_id": "job-0001", "kind": "RETRY_WAIT", "seq": 4, "token": 1}, {"at": 45, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 5, "token": 2}, {"at": 45, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 6, "token": 2}, {"at": 45, "detail": "Poison payload rejected \u00b7 backoff 95 ms", "job_id": "job-0001", "kind": "RETRY_WAIT", "seq": 7, "token": 2}, {"at": 140, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 8, "token": 3}, {"at": 140, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 9, "token": 3}, {"at": 140, "detail": "Poison payload rejected \u00b7 retry budget exhausted", "job_id": "job-0001", "kind": "DEAD_LETTER", "seq": 10, "token": 3}, {"at": 140, "detail": "Operator repaired the synthetic fault and issued a new retry budget", "job_id": "job-0001", "kind": "REQUEUED", "seq": 11, "token": 3}, {"at": 140, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 12, "token": 4}, {"at": 140, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 13, "token": 4}, {"at": 150, "detail": "One durable intent per job", "job_id": "job-0001", "kind": "OUTBOX_COMMITTED", "seq": 14, "token": 4}, {"at": 150, "detail": "Worker acknowledged the durable intent", "job_id": "job-0001", "kind": "SUCCEEDED", "seq": 15, "token": 4}, {"at": 150, "detail": "Recipient checked its unique inbox key", "job_id": "job-0001", "kind": "EFFECT_RECORDED", "seq": 16, "token": 4}]}, "violations": [], "injection_points": [], "recovery_transitions": []}, "stale_worker_ownership": {"name": "stale_worker_ownership", "notes": ["Zombie publish/ack rejected: False; guard observations: 1"], "quiesced": true, "expectations_met": true, "workers": ["clock", "worker-stale-slow", "reaper", "worker-stale-fast", "recipient"], "timelines": {"clock": [{"actor": "clock", "job": "job-0001", "op": "wait-backoff", "t": 195, "until": 195}], "worker-stale-slow": [{"actor": "worker-stale-slow", "job": "job-0001", "op": "claim", "t": 0, "token": 1}, {"acked": false, "actor": "worker-stale-slow", "job": "job-0001", "op": "zombie-operations", "published": false, "t": 215, "token": 2}], "reaper": [{"actor": "reaper", "expired": 1, "job": "job-0001", "op": "reap", "t": 150}], "worker-stale-fast": [{"actor": "worker-stale-fast", "job": "job-0001", "op": "claim", "t": 195, "token": 2}, {"actor": "worker-stale-fast", "job": "job-0001", "op": "ack", "t": 205, "token": 2}], "recipient": [{"actor": "recipient", "delivered": 1, "job": null, "op": "deliver-pump", "t": 215}]}, "jobs": {"job-0001": {"final": {"attempt": 2, "effects": 1, "max_attempts": 3, "outbox": 1, "repaired": false, "state": "SUCCEEDED", "token": 2}, "injections": [{"seq": 4, "at": 150, "kind": "LEASE_EXPIRED", "token": 1, "detail": "DB time exceeded the lease", "note": "Injected/observed lease expiry: the lease lapsed before the acknowledgement reached the queue."}], "recovery": [{"seq": 9, "at": 205, "kind": "SUCCEEDED", "token": 2, "detail": "Worker acknowledged the durable intent", "note": "Recovery complete: the job was acknowledged."}, {"seq": 10, "at": 215, "kind": "EFFECT_RECORDED", "token": 2, "detail": "Recipient checked its unique inbox key", "note": "Recovery: the recipient recorded the effect for the committed intent."}], "tx_boundaries": [{"seq": 3, "at": 0, "kind": "RUNNING", "token": 1, "boundary": "open"}, {"seq": 7, "at": 195, "kind": "RUNNING", "token": 2, "boundary": "open"}, {"seq": 8, "at": 205, "kind": "OUTBOX_COMMITTED", "token": 2, "boundary": "commit"}], "retry_points": [{"seq": 2, "at": 0, "token": 1, "attempt": 0}, {"seq": 6, "at": 195, "token": 2, "attempt": 1}], "lease_state": [{"seq": 2, "at": 0, "kind": "LEASED", "token": 1}, {"seq": 4, "at": 150, "kind": "LEASE_EXPIRED", "token": 1}, {"seq": 6, "at": 195, "kind": "LEASED", "token": 2}], "outbox_effect_state": [{"seq": 8, "at": 205, "kind": "OUTBOX_COMMITTED", "token": 2}, {"seq": 10, "at": 215, "kind": "EFFECT_RECORDED", "token": 2}]}}, "journals": {"job-0001": [{"at": 0, "detail": "Producer submitted a job", "job_id": "job-0001", "kind": "QUEUED", "seq": 1, "token": 0}, {"at": 0, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 2, "token": 1}, {"at": 0, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 3, "token": 1}, {"at": 150, "detail": "DB time exceeded the lease", "job_id": "job-0001", "kind": "LEASE_EXPIRED", "seq": 4, "token": 1}, {"at": 150, "detail": "Expired lease \u00b7 backoff 45 ms", "job_id": "job-0001", "kind": "RETRY_WAIT", "seq": 5, "token": 1}, {"at": 195, "detail": "Worker acquired a new fencing token", "job_id": "job-0001", "kind": "LEASED", "seq": 6, "token": 2}, {"at": 195, "detail": "Attempt started", "job_id": "job-0001", "kind": "RUNNING", "seq": 7, "token": 2}, {"at": 205, "detail": "One durable intent per job", "job_id": "job-0001", "kind": "OUTBOX_COMMITTED", "seq": 8, "token": 2}, {"at": 205, "detail": "Worker acknowledged the durable intent", "job_id": "job-0001", "kind": "SUCCEEDED", "seq": 9, "token": 2}, {"at": 215, "detail": "Recipient checked its unique inbox key", "job_id": "job-0001", "kind": "EFFECT_RECORDED", "seq": 10, "token": 2}]}, "violations": [], "injection_points": [], "recovery_transitions": [{"job": "job-0001", "actor": "reaper", "op": "reap", "t": 150, "token": null}]}}, "counterexamples": {"duplicate_effect_violation": {"broken_model_violations": [{"detail": "3 EFFECT_RECORDED events for one job (unique inbox key violated)", "evidence": [5, 6, 8], "invariant": "effect_dedup", "job_id": "job-0001"}], "correct_model_violations": [], "detection": {"broken_detected": true, "broken_families": ["effect_dedup"], "correct_clean": true}, "expected_violation_families": ["effect_dedup"]}, "stale_fencing_violation": {"broken_model_violations": [{"detail": "OUTBOX_COMMITTED at seq 6 resurrects DEAD_LETTER without operator repair (stale actor)", "evidence": [6], "invariant": "terminal_absorbing", "job_id": "job-0001"}, {"detail": "SUCCEEDED at seq 7 resurrects DEAD_LETTER without operator repair (stale actor)", "evidence": [7], "invariant": "terminal_absorbing", "job_id": "job-0001"}, {"detail": "EFFECT_RECORDED at seq 8 resurrects DEAD_LETTER without operator repair (stale actor)", "evidence": [8], "invariant": "terminal_absorbing", "job_id": "job-0001"}], "correct_model_violations": [], "detection": {"broken_detected": true, "broken_families": ["terminal_absorbing"], "correct_clean": true}, "expected_violation_families": ["terminal_absorbing"]}}, "scenario_order": ["clean_control", "crash_after_commit_before_ack", "crash_before_commit", "db_disconnect", "duplicate_delivery", "lease_expiry", "outbox_replay", "recovery_partial_execution", "stale_worker_ownership"]};</script>
+<script>
+'use strict';
+const LAB = window.__FAULTLAB_LAB__;
+const by = id => document.getElementById(id);
+const PHASES = new Set(['QUEUED','LEASED','RUNNING','RETRY_WAIT','DEAD_LETTER','SUCCEEDED','CANCELLED','REQUEUED']);
+const TX_COMMIT = new Set(['OUTBOX_COMMITTED','OUTBOX_REUSED']);
+const RECOVERY_KINDS = new Set(['OUTBOX_REUSED','EFFECT_RECORDED','SUCCEEDED']);
+const VIOLATION_KINDS = new Set(['CRASH_WINDOW','LEASE_EXPIRED','DB_DISCONNECT']);
+let current = LAB.scenario_order[0];
+let compare = LAB.scenario_order.length > 1 ? LAB.scenario_order[1] : current;
+let cursor = 0; // exclusive prefix length of the flattened journal shown
+let playing = false, playTimer = null;
+
+function el(tag, text, cls){ const n=document.createElement(tag); if(text!==undefined)n.textContent=text; if(cls)n.className=cls; return n; }
+function fmt(name){ return name.replace(/_/g,' '); }
+
+// Flatten a scenario's journals into one ordered event list (single-job
+// scenarios are the common case; multi-job sorts by seq within each job, jobs
+// in id order — deterministic and stable).
+function flatten(name){
+  const sc = LAB.scenarios[name];
+  const rows = [];
+  for (const jid of Object.keys(sc.journals).sort()){
+    for (const r of sc.journals[jid]) rows.push({...r, job: jid});
+  }
+  rows.sort((a,b)=>a.seq-b.seq);
+  return rows;
+}
+// Derive the state after consuming prefix[0:cursor].
+function derive(prefix){
+  const st = {token:0, attempt:0, outbox:0, effects:0, phase:null, lease:'none'};
+  for (const e of prefix){
+    if (PHASES.has(e.kind)){
+      st.phase = e.kind === 'REQUEUED' ? 'QUEUED' : e.kind;
+      st.lease = ['LEASED','RUNNING'].includes(st.phase) ? 'held' : 'none';
+    }
+    if (e.kind === 'LEASE_EXPIRED') st.lease = 'expired';
+    // Operator repair starts a fresh retry budget but preserves the fence.
+    if (e.kind === 'REQUEUED') st.attempt = 0;
+    if (e.token > st.token) st.token = e.token;
+    if (e.kind === 'LEASED') st.attempt += 1;
+    if (e.kind === 'OUTBOX_COMMITTED' || e.kind === 'OUTBOX_REUSED') st.outbox = 1;
+    if (e.kind === 'EFFECT_RECORDED') st.effects = 1;
+  }
+  return st;
+}
+function boundary(e){
+  if (e.kind === 'RUNNING') return 'open';
+  if (TX_COMMIT.has(e.kind)) return 'commit';
+  return '';
+}
+function renderScenarioList(){
+  const list = by('scenarioList');
+  list.replaceChildren();
+  for (const name of LAB.scenario_order){
+    const sc = LAB.scenarios[name];
+    const b = el('button', fmt(name), 'scenario-btn');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(name === current));
+    const badge = el('span', sc.violations.length ? '✗' : '✓');
+    badge.className = 'badge' + (sc.violations.length ? ' bad' : '');
+    b.append(badge);
+    b.onclick = () => {
+      stopPlay();
+      current = name;
+      renderAll();
+      list.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+    };
+    list.append(b);
+  }
+  const sel = by('compareSel');
+  sel.replaceChildren();
+  for (const name of LAB.scenario_order){
+    const o = el('option', fmt(name)); o.value = name; sel.append(o);
+  }
+  sel.value = compare;
+  sel.onchange = () => { compare = sel.value; renderComparison(); };
+}
+
+function renderHeader(){
+  const sc = LAB.scenarios[current];
+  const jobs = Object.values(sc.jobs);
+  const final = jobs.length ? jobs[0].final : null;
+  by('jobTitle').textContent = fmt(current);
+  by('scenarioMeta').textContent = current === 'clean_control'
+    ? 'Baseline control · no injected fault · ' + jobs.length + ' job(s)'
+    : 'Injected fault · ' + jobs.length + ' job(s) · seed ' + LAB.seed;
+  const state = final ? final.state : '—';
+  const badge = by('stateBadge');
+  badge.textContent = 'Final · ' + state;
+  badge.className = 'badge' + (state === 'DEAD_LETTER' || sc.violations.length ? ' bad' : '');
+  const meters = by('meters');
+  meters.replaceChildren();
+  const agg = jobs.reduce((a, j) => ({
+    attempt: a.attempt + j.final.attempt, effects: a.effects + j.final.effects,
+    outbox: a.outbox + j.final.outbox, jobs: a.jobs + 1,
+    dead: a.dead + (j.final.state === 'DEAD_LETTER' ? 1 : 0),
+    max: Math.max(a.max, j.final.max_attempts || 0),
+  }), {attempt:0, effects:0, outbox:0, jobs:0, dead:0, max:0});
+  for (const [label, value] of [['Jobs', agg.jobs], ['Final cycle attempts', agg.attempt],
+      ['Outbox intents', agg.outbox], ['Effects', agg.effects],
+      ['Dead-lettered', agg.dead]]){
+    const d = el('div'); d.append(el('span', label), el('b', String(value))); meters.append(d);
+  }
+  by('scenarioHint').textContent = sc.notes.join(' ');
+}
+
+function renderTimelines(prefix){
+  const sc = LAB.scenarios[current];
+  const maxT = Math.max(1, ...Object.values(sc.timelines).flat().map(a => a.t + (a.until ? 0 : 0)));
+  const endT = Math.max(1, ...Object.values(sc.timelines).flat().map(a => a.until || a.t));
+  const cursorT = prefix.length ? prefix[prefix.length-1].at : 0;
+  const wrap = by('timelines');
+  wrap.replaceChildren();
+  for (const worker of sc.workers){
+    const row = el('div', undefined, 'tl-row');
+    row.append(el('span', worker, 'tl-label'));
+    const track = el('div', undefined, 'tl-track');
+    for (const a of sc.timelines[worker]){
+      const seg = el('div', undefined, 'tl-seg');
+      const start = a.t, dur = Math.max(4, (a.until ? a.until - a.t : 30));
+      seg.style.left = (start / endT * 100) + '%';
+      seg.style.width = Math.max(0.6, dur / endT * 100) + '%';
+      if (['crash-before-commit','crash-after-commit','stale-ack','stale-publish','inject-disconnect'].includes(a.op)) seg.className += ' crash';
+      else if (a.op === 'wait-backoff' || a.op === 'reap' || a.op === 'retry') seg.className += ' wait';
+      else seg.className += ' work';
+      seg.title = a.op + ' @t=' + a.t + (a.token !== undefined ? ' token=' + a.token : '');
+      track.append(seg);
+    }
+    const cur = el('div', undefined, 'tl-cursor');
+    cur.style.left = Math.min(100, cursorT / endT * 100) + '%';
+    track.append(cur);
+    row.append(track);
+    wrap.append(row);
+  }
+}
+function chip(label, on, bad){
+  const c = el('span', label, 'chip ' + (on ? (bad ? 'on bad' : 'on') : 'off'));
+  if (on) c.setAttribute('aria-current', 'true');
+  return c;
+}
+function renderState(prefix){
+  const st = derive(prefix);
+  const sc = LAB.scenarios[current];
+  const wrap = by('statePanels');
+  wrap.replaceChildren();
+  const row = el('div', undefined, 'state-row');
+  row.append(el('strong', 'Job state: '));
+  if (!st.phase) row.append(el('span', 'Before first event'));
+  for (const p of ['QUEUED','LEASED','RUNNING','RETRY_WAIT','DEAD_LETTER','SUCCEEDED','CANCELLED'])
+    row.append(chip(p, st.phase === p, p === 'DEAD_LETTER' || p === 'CANCELLED'));
+  wrap.append(row);
+  const row2 = el('div', undefined, 'state-row');
+  row2.append(el('strong', 'Fencing token: '), el('b', String(st.token), 'mono'));
+  row2.append(el('strong', '  Attempt: '), el('b', String(st.attempt), 'mono'));
+  wrap.append(row2);
+  const row3 = el('div', undefined, 'state-row');
+  row3.append(el('strong', 'Lease: '), chip(st.lease, st.lease !== 'none', st.lease === 'expired'));
+  row3.append(el('strong', '  Outbox: '), chip(st.outbox ? 'intent committed' : 'none', !!st.outbox));
+  row3.append(el('strong', '  Effect: '), chip(st.effects ? 'recorded' : 'pending', !!st.effects));
+  wrap.append(row3);
+  // Violation chips for injection kinds seen so far.
+  const seen = prefix.filter(e => VIOLATION_KINDS.has(e.kind));
+  if (seen.length){
+    const row4 = el('div', undefined, 'state-row');
+    row4.append(el('strong', 'Injected failures: '));
+    for (const e of seen) row4.append(chip(e.kind, true, true));
+    wrap.append(row4);
+  }
+}
+
+function renderJournal(prefix){
+  const body = by('journalBody');
+  body.replaceChildren();
+  const sc = LAB.scenarios[current];
+  prefix.forEach((e, i) => {
+    const tr = el('tr');
+    if (i === prefix.length - 1) tr.className = 'current';
+    else if (RECOVERY_KINDS.has(e.kind)) tr.className = 'recovery';
+    for (const v of [e.seq, e.kind, e.token, boundary(e), e.detail]){
+      tr.append(el('td', v === undefined ? '' : String(v)));
+    }
+    body.append(tr);
+  });
+  const total = flatten(current).length;
+  by('eventCount').textContent = prefix.length + ' / ' + total + ' events';
+}
+
+function renderInjectionRecovery(){
+  const sc = LAB.scenarios[current];
+  const inj = by('injections'); inj.replaceChildren();
+  if (!sc.injection_points.length) inj.append(el('p', 'No failure-injection actions in this schedule.', 'hint'));
+  for (const p of sc.injection_points){
+    const d = el('div', undefined, 'kv');
+    d.append(el('span', p.op + ' · ' + p.actor), el('b', 't=' + p.t));
+    inj.append(d);
+  }
+  const rec = by('recovery'); rec.replaceChildren();
+  if (!sc.recovery_transitions.length) rec.append(el('p', 'No recovery actions in this schedule.', 'hint'));
+  for (const p of sc.recovery_transitions){
+    const d = el('div', undefined, 'kv');
+    d.append(el('span', p.op + ' · ' + p.actor), el('b', 't=' + p.t));
+    rec.append(d);
+  }
+}
+function renderViolations(){
+  const sc = LAB.scenarios[current];
+  const badge = by('invariantBadge');
+  const wrap = by('violations');
+  wrap.replaceChildren();
+  if (!sc.violations.length){
+    badge.textContent = 'NO VIOLATIONS'; badge.className = 'badge';
+    wrap.append(el('p', 'All invariants hold for this scenario: idempotency, ownership/fencing, terminal absorption and effect de-duplication are satisfied (see faultlab/invariants.py).', 'hint'));
+  } else {
+    badge.textContent = sc.violations.length + ' VIOLATION(S)'; badge.className = 'badge bad';
+    for (const v of sc.violations){
+      const d = el('div', undefined, 'kv');
+      d.append(el('span', v.invariant + ' · ' + (v.job_id || '')), el('b', v.detail));
+      wrap.append(d);
+    }
+  }
+}
+
+function scenarioAggregate(name){
+  const sc = LAB.scenarios[name];
+  const jobs = Object.values(sc.jobs);
+  return jobs.reduce((a, j) => ({
+    attempt: a.attempt + j.final.attempt, effects: a.effects + j.final.effects,
+    outbox: a.outbox + j.final.outbox, jobs: a.jobs + 1,
+    dead: a.dead + (j.final.state === 'DEAD_LETTER' ? 1 : 0),
+    succ: a.succ + (j.final.state === 'SUCCEEDED' ? 1 : 0),
+  }), {attempt:0, effects:0, outbox:0, jobs:0, dead:0, succ:0});
+}
+
+function renderComparison(){
+  const a = current, b = compare;
+  const A = scenarioAggregate(a), B = scenarioAggregate(b);
+  by('compareTitle').textContent = fmt(a) + '  vs  ' + fmt(b);
+  const grid = by('compareGrid');
+  grid.replaceChildren();
+  for (const [name, agg] of [[a, A], [b, B]]){
+    const col = el('div', undefined, 'compare-col');
+    col.append(el('h3', fmt(name)));
+    for (const [label, va, vb] of [['Jobs', agg.jobs, null], ['Final cycle attempts', agg.attempt, null],
+        ['Outbox intents', agg.outbox, null], ['Effects', agg.effects, null],
+        ['Succeeded', agg.succ, null], ['Dead-lettered', agg.dead, null]]){
+      const kv = el('div', undefined, 'kv');
+      kv.append(el('span', label), el('b', String(va)));
+      col.append(kv);
+    }
+    grid.append(col);
+  }
+  // Diff line: effects must equal outbox in both (one effect per intent).
+  const okA = A.effects === A.outbox, okB = B.effects === B.outbox;
+  by('compareNote').textContent = (okA && okB)
+    ? 'Both counts match in each scenario. See per-job checks for at-least-once execution with effect de-duplication.'
+    : 'A scenario shows an effects/outbox mismatch — inspect the invariant report.';
+  by('compareNote').className = 'hint ' + ((okA && okB) ? 'diff-same' : 'diff-diff');
+}
+
+function renderCounterexamples(){
+  const wrap = by('counterexamples');
+  wrap.replaceChildren();
+  const cx = LAB.counterexamples || {};
+  for (const [name, rep] of Object.entries(cx)){
+    const det = rep.detection || {};
+    const d = el('div', undefined, 'kv');
+    d.append(el('span', name + ' (' + (rep.broken_model || 'broken model') + ')'),
+      el('b', det.broken_detected ? 'detected ✓' : 'NOT detected ✗'));
+    wrap.append(d);
+    if (det.broken_families) {
+      wrap.append(el('p', 'Triggered invariant families: ' + det.broken_families.join(', ') +
+        '. The correct model stays clean; the broken model is caught by the same checker.', 'hint'));
+    }
+  }
+}
+function stopPlay(){
+  playing = false;
+  if (playTimer){ clearInterval(playTimer); playTimer = null; }
+  by('playBtn').textContent = 'Play';
+  by('playBtn').setAttribute('aria-label', 'Play');
+}
+function startPlay(){
+  const total = flatten(current).length;
+  if (cursor >= total){ cursor = 0; renderStepped(); }
+  playing = true;
+  by('playBtn').textContent = 'Pause';
+  by('playBtn').setAttribute('aria-label', 'Pause');
+  playTimer = setInterval(() => {
+    if (cursor >= flatten(current).length){ stopPlay(); return; }
+    cursor += 1; renderStepped();
+  }, 700);
+}
+function step(delta){
+  stopPlay();
+  const total = flatten(current).length;
+  cursor = Math.max(0, Math.min(total, cursor + delta));
+  renderStepped();
+}
+function renderStepped(){
+  const prefix = flatten(current).slice(0, cursor);
+  by('stepRange').max = String(flatten(current).length);
+  by('stepRange').value = String(cursor);
+  const last = prefix.length ? prefix[prefix.length-1] : null;
+  by('stepOut').textContent = last ? ('seq ' + last.seq + ' · ' + last.kind) : 'before first event';
+  by('prevBtn').disabled = cursor <= 0;
+  by('nextBtn').disabled = cursor >= flatten(current).length;
+  renderHeader(); renderTimelines(prefix); renderState(prefix); renderJournal(prefix);
+}
+function renderAll(){
+  renderScenarioList(); renderInjectionRecovery(); renderViolations();
+  renderComparison(); renderCounterexamples();
+  cursor = flatten(current).length; // default: show the full journal
+  renderStepped();
+}
+
+// Keyboard: ArrowLeft/Right step, Space toggles play, Home/End jump.
+document.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.target?.isContentEditable) return;
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+  if (e.key === ' ' && ['BUTTON','A','SUMMARY'].includes(tag)) return;
+  if (e.key === 'ArrowRight'){ e.preventDefault(); step(1); }
+  else if (e.key === 'ArrowLeft'){ e.preventDefault(); step(-1); }
+  else if (e.key === ' '){ e.preventDefault(); playing ? stopPlay() : startPlay(); }
+  else if (e.key === 'Home'){ e.preventDefault(); stopPlay(); cursor = 0; renderStepped(); }
+  else if (e.key === 'End'){ e.preventDefault(); stopPlay(); cursor = flatten(current).length; renderStepped(); }
+});
+by('prevBtn').onclick = () => step(-1);
+by('nextBtn').onclick = () => step(1);
+by('playBtn').onclick = () => playing ? stopPlay() : startPlay();
+by('stepRange').oninput = (e) => { stopPlay(); cursor = Number(e.target.value); renderStepped(); };
+
+// Init.
+by('guaranteeNote').textContent = 'Guarantee under test: ' + LAB.guarantee +
+  '. This deterministic SIMULATION replays queue logic from V001__queue.sql and Worker.java without a live database. The original experiment recorded its PostgreSQL step as BLOCKED.';
+by('footSeed').textContent = 'seed ' + LAB.seed + ' · execution_mode=' + LAB.execution_mode;
+by('mode').textContent = 'Offline · deterministic simulation · seed ' + LAB.seed;
+renderAll();
+
+</script>
+</body>
+</html>
