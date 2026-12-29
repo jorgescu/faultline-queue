@@ -1,0 +1,260 @@
+{
+  "clock": {
+    "domain": "database",
+    "semantics": "Deterministic faultlab simulation clock. The event clock carries only the append-only attempts-journal sequence; no wall-clock time is claimed. Logical millisecond offsets are preserved per event in payload.sim_ms.",
+    "unit": "journal-seq"
+  },
+  "events": [
+    {
+      "clock": {
+        "domain": "database",
+        "sequence": 1
+      },
+      "evidence_ref": 0,
+      "id": "e0",
+      "label": "Job entered the queue \u00b7 token 0",
+      "order": 0,
+      "payload": {
+        "semantic": "submission",
+        "sim_ms": 0,
+        "token": 0
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 1
+      },
+      "source_id": "faultline",
+      "state": {
+        "from": null,
+        "to": "QUEUED"
+      },
+      "status": "observed",
+      "type": "QUEUED"
+    },
+    {
+      "causal_parent": "e0",
+      "clock": {
+        "domain": "database",
+        "sequence": 2
+      },
+      "evidence_ref": 1,
+      "id": "e1",
+      "label": "Worker acquired a lease \u00b7 token 1",
+      "order": 1,
+      "payload": {
+        "fence": "lease_version",
+        "semantic": "lease-acquired",
+        "sim_ms": 0,
+        "token": 1
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 2
+      },
+      "source_id": "faultline",
+      "state": {
+        "from": "QUEUED",
+        "to": "LEASED"
+      },
+      "status": "observed",
+      "type": "LEASED"
+    },
+    {
+      "causal_parent": "e1",
+      "clock": {
+        "domain": "database",
+        "sequence": 3
+      },
+      "evidence_ref": 2,
+      "id": "e2",
+      "label": "Attempt started \u00b7 token 1",
+      "order": 2,
+      "payload": {
+        "semantic": "attempt-started",
+        "sim_ms": 0,
+        "token": 1
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 3
+      },
+      "source_id": "faultline",
+      "state": {
+        "from": "LEASED",
+        "to": "RUNNING"
+      },
+      "status": "observed",
+      "type": "RUNNING"
+    },
+    {
+      "causal_parent": "e2",
+      "clock": {
+        "domain": "database",
+        "sequence": 4
+      },
+      "evidence_ref": 3,
+      "id": "e3",
+      "label": "One intent committed \u00b7 token 1",
+      "order": 3,
+      "payload": {
+        "boundary": "transaction",
+        "semantic": "intent-committed",
+        "sim_ms": 10,
+        "token": 1
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 4
+      },
+      "source_id": "faultline",
+      "status": "observed",
+      "type": "OUTBOX_COMMITTED"
+    },
+    {
+      "causal_parent": "e3",
+      "clock": {
+        "domain": "database",
+        "sequence": 5
+      },
+      "evidence_ref": 4,
+      "id": "e4",
+      "label": "Sink recorded the effect \u00b7 token 1",
+      "order": 4,
+      "payload": {
+        "effect": "synthetic_notification",
+        "semantic": "effect-recorded",
+        "sim_ms": 10,
+        "token": 1
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 5
+      },
+      "source_id": "faultline",
+      "status": "observed",
+      "type": "EFFECT_RECORDED"
+    },
+    {
+      "causal_parent": "e4",
+      "clock": {
+        "domain": "database",
+        "sequence": 6
+      },
+      "evidence_ref": 5,
+      "id": "e5",
+      "label": "Sink suppressed a duplicate effect \u00b7 token 1",
+      "order": 5,
+      "payload": {
+        "effect": "synthetic_notification",
+        "semantic": "effect-suppressed",
+        "sim_ms": 10,
+        "token": 1
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 6
+      },
+      "source_id": "faultline",
+      "status": "observed",
+      "type": "DUPLICATE_SUPPRESSED"
+    },
+    {
+      "causal_parent": "e3",
+      "clock": {
+        "domain": "database",
+        "sequence": 7
+      },
+      "evidence_ref": 6,
+      "id": "e6",
+      "label": "Job acknowledged \u00b7 token 1",
+      "order": 6,
+      "payload": {
+        "semantic": "acknowledged",
+        "sim_ms": 10,
+        "token": 1
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 7
+      },
+      "source_id": "faultline",
+      "state": {
+        "from": "RUNNING",
+        "to": "SUCCEEDED"
+      },
+      "status": "observed",
+      "type": "SUCCEEDED"
+    },
+    {
+      "causal_parent": "e4",
+      "clock": {
+        "domain": "database",
+        "sequence": 8
+      },
+      "evidence_ref": 7,
+      "id": "e7",
+      "label": "Sink suppressed a duplicate effect \u00b7 token 1",
+      "order": 7,
+      "payload": {
+        "effect": "synthetic_notification",
+        "semantic": "effect-suppressed",
+        "sim_ms": 10,
+        "token": 1
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 8
+      },
+      "source_id": "faultline",
+      "status": "observed",
+      "type": "DUPLICATE_SUPPRESSED"
+    }
+  ],
+  "execution": {
+    "detail": {
+      "attempts": 1,
+      "effects": 1,
+      "fault": "duplicate_delivery",
+      "job_id": "job-0001",
+      "outbox": 1,
+      "scenario": "duplicate_delivery",
+      "seed": 20261206,
+      "simulated": true,
+      "state": "SUCCEEDED"
+    },
+    "id": "faultlab:duplicate_delivery/seed20261206/job-0001",
+    "kind": "simulation"
+  },
+  "schema": "trace-envelope/1",
+  "source": {
+    "adapter": "faultlab/simulation@1.0.0",
+    "instrument": "faultline",
+    "revision": "ab4edc88abf737e06bb2a375ba6bea063ecfa517"
+  },
+  "summary": {
+    "attempt": 1,
+    "effects": 1,
+    "fault": "duplicate_delivery",
+    "max_attempts": 3,
+    "outbox": 1,
+    "repaired": false,
+    "scenario": "duplicate_delivery",
+    "seed": 20261206,
+    "state": "SUCCEEDED",
+    "token": 1
+  },
+  "validation": {
+    "evidence": "faultlab deterministic simulation journal for scenario duplicate_delivery (seed 20261206); native Java/PostgreSQL evidence lives in docs/case-studies/faultline-evidence/run.json",
+    "mapper": "faultlab/export_envelope@1.0.0",
+    "schema": "trace-envelope/1",
+    "status": "valid"
+  }
+}

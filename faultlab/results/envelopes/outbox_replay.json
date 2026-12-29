@@ -1,0 +1,368 @@
+{
+  "clock": {
+    "domain": "database",
+    "semantics": "Deterministic faultlab simulation clock. The event clock carries only the append-only attempts-journal sequence; no wall-clock time is claimed. Logical millisecond offsets are preserved per event in payload.sim_ms.",
+    "unit": "journal-seq"
+  },
+  "events": [
+    {
+      "clock": {
+        "domain": "database",
+        "sequence": 1
+      },
+      "evidence_ref": 0,
+      "id": "e0",
+      "label": "Job entered the queue \u00b7 token 0",
+      "order": 0,
+      "payload": {
+        "semantic": "submission",
+        "sim_ms": 0,
+        "token": 0
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 1
+      },
+      "source_id": "faultline",
+      "state": {
+        "from": null,
+        "to": "QUEUED"
+      },
+      "status": "observed",
+      "type": "QUEUED"
+    },
+    {
+      "causal_parent": "e0",
+      "clock": {
+        "domain": "database",
+        "sequence": 2
+      },
+      "evidence_ref": 1,
+      "id": "e1",
+      "label": "Worker acquired a lease \u00b7 token 1",
+      "order": 1,
+      "payload": {
+        "fence": "lease_version",
+        "semantic": "lease-acquired",
+        "sim_ms": 0,
+        "token": 1
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 2
+      },
+      "source_id": "faultline",
+      "state": {
+        "from": "QUEUED",
+        "to": "LEASED"
+      },
+      "status": "observed",
+      "type": "LEASED"
+    },
+    {
+      "causal_parent": "e1",
+      "clock": {
+        "domain": "database",
+        "sequence": 3
+      },
+      "evidence_ref": 2,
+      "id": "e2",
+      "label": "Attempt started \u00b7 token 1",
+      "order": 2,
+      "payload": {
+        "semantic": "attempt-started",
+        "sim_ms": 0,
+        "token": 1
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 3
+      },
+      "source_id": "faultline",
+      "state": {
+        "from": "LEASED",
+        "to": "RUNNING"
+      },
+      "status": "observed",
+      "type": "RUNNING"
+    },
+    {
+      "causal_parent": "e2",
+      "clock": {
+        "domain": "database",
+        "sequence": 4
+      },
+      "evidence_ref": 3,
+      "id": "e3",
+      "label": "One intent committed \u00b7 token 1",
+      "order": 3,
+      "payload": {
+        "boundary": "transaction",
+        "semantic": "intent-committed",
+        "sim_ms": 10,
+        "token": 1
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 4
+      },
+      "source_id": "faultline",
+      "status": "observed",
+      "type": "OUTBOX_COMMITTED"
+    },
+    {
+      "causal_parent": "e3",
+      "clock": {
+        "domain": "database",
+        "sequence": 5
+      },
+      "evidence_ref": 4,
+      "id": "e4",
+      "label": "Post-commit crash window entered \u00b7 token 1",
+      "order": 4,
+      "payload": {
+        "semantic": "crash-window",
+        "sim_ms": 10,
+        "token": 1
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 5
+      },
+      "source_id": "faultline",
+      "status": "observed",
+      "type": "CRASH_WINDOW"
+    },
+    {
+      "causal_parent": "e2",
+      "clock": {
+        "domain": "database",
+        "sequence": 6
+      },
+      "evidence_ref": 5,
+      "id": "e5",
+      "label": "Lease expired before acknowledgement \u00b7 token 1",
+      "order": 5,
+      "payload": {
+        "semantic": "lease-expired",
+        "sim_ms": 561,
+        "token": 1
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 6
+      },
+      "source_id": "faultline",
+      "status": "violated",
+      "type": "LEASE_EXPIRED"
+    },
+    {
+      "causal_parent": "e5",
+      "clock": {
+        "domain": "database",
+        "sequence": 7
+      },
+      "evidence_ref": 6,
+      "id": "e6",
+      "label": "Retry scheduled \u00b7 token 1",
+      "order": 6,
+      "payload": {
+        "semantic": "retry-scheduled",
+        "sim_ms": 561,
+        "token": 1
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 7
+      },
+      "source_id": "faultline",
+      "state": {
+        "from": "RUNNING",
+        "to": "RETRY_WAIT"
+      },
+      "status": "observed",
+      "type": "RETRY_WAIT"
+    },
+    {
+      "causal_parent": "e3",
+      "clock": {
+        "domain": "database",
+        "sequence": 8
+      },
+      "evidence_ref": 7,
+      "id": "e7",
+      "label": "Sink recorded the effect \u00b7 token 1",
+      "order": 7,
+      "payload": {
+        "effect": "synthetic_notification",
+        "semantic": "effect-recorded",
+        "sim_ms": 561,
+        "token": 1
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 8
+      },
+      "source_id": "faultline",
+      "status": "observed",
+      "type": "EFFECT_RECORDED"
+    },
+    {
+      "causal_parent": "e6",
+      "clock": {
+        "domain": "database",
+        "sequence": 9
+      },
+      "evidence_ref": 8,
+      "id": "e8",
+      "label": "Worker acquired a lease \u00b7 token 2",
+      "order": 8,
+      "payload": {
+        "fence": "lease_version",
+        "semantic": "lease-acquired",
+        "sim_ms": 606,
+        "token": 2
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 9
+      },
+      "source_id": "faultline",
+      "state": {
+        "from": "RETRY_WAIT",
+        "to": "LEASED"
+      },
+      "status": "observed",
+      "type": "LEASED"
+    },
+    {
+      "causal_parent": "e8",
+      "clock": {
+        "domain": "database",
+        "sequence": 10
+      },
+      "evidence_ref": 9,
+      "id": "e9",
+      "label": "Attempt started \u00b7 token 2",
+      "order": 9,
+      "payload": {
+        "semantic": "attempt-started",
+        "sim_ms": 606,
+        "token": 2
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 10
+      },
+      "source_id": "faultline",
+      "state": {
+        "from": "LEASED",
+        "to": "RUNNING"
+      },
+      "status": "observed",
+      "type": "RUNNING"
+    },
+    {
+      "causal_parent": "e3",
+      "clock": {
+        "domain": "database",
+        "sequence": 11
+      },
+      "evidence_ref": 10,
+      "id": "e10",
+      "label": "Retry found the existing intent \u00b7 token 2",
+      "order": 10,
+      "payload": {
+        "boundary": "transaction",
+        "semantic": "intent-reused",
+        "sim_ms": 616,
+        "token": 2
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 11
+      },
+      "source_id": "faultline",
+      "status": "observed",
+      "type": "OUTBOX_REUSED"
+    },
+    {
+      "causal_parent": "e10",
+      "clock": {
+        "domain": "database",
+        "sequence": 12
+      },
+      "evidence_ref": 11,
+      "id": "e11",
+      "label": "Job acknowledged \u00b7 token 2",
+      "order": 11,
+      "payload": {
+        "semantic": "acknowledged",
+        "sim_ms": 616,
+        "token": 2
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "attempts",
+        "journal_seq": 12
+      },
+      "source_id": "faultline",
+      "state": {
+        "from": "RUNNING",
+        "to": "SUCCEEDED"
+      },
+      "status": "observed",
+      "type": "SUCCEEDED"
+    }
+  ],
+  "execution": {
+    "detail": {
+      "attempts": 2,
+      "effects": 1,
+      "fault": "crash_after_commit_before_ack",
+      "job_id": "job-0001",
+      "outbox": 1,
+      "scenario": "outbox_replay",
+      "seed": 20261206,
+      "simulated": true,
+      "state": "SUCCEEDED"
+    },
+    "id": "faultlab:outbox_replay/seed20261206/job-0001",
+    "kind": "simulation"
+  },
+  "schema": "trace-envelope/1",
+  "source": {
+    "adapter": "faultlab/simulation@1.0.0",
+    "instrument": "faultline",
+    "revision": "ab4edc88abf737e06bb2a375ba6bea063ecfa517"
+  },
+  "summary": {
+    "attempt": 2,
+    "effects": 1,
+    "fault": "crash_after_commit_before_ack",
+    "max_attempts": 3,
+    "outbox": 1,
+    "repaired": false,
+    "scenario": "outbox_replay",
+    "seed": 20261206,
+    "state": "SUCCEEDED",
+    "token": 2
+  },
+  "validation": {
+    "evidence": "faultlab deterministic simulation journal for scenario outbox_replay (seed 20261206); native Java/PostgreSQL evidence lives in docs/case-studies/faultline-evidence/run.json",
+    "mapper": "faultlab/export_envelope@1.0.0",
+    "schema": "trace-envelope/1",
+    "status": "valid"
+  }
+}

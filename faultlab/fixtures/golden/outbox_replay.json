@@ -1,0 +1,45 @@
+{
+  "jobs": {
+    "job-0001": {
+      "final": {
+        "attempt": 2,
+        "effects": 1,
+        "max_attempts": 3,
+        "outbox": 1,
+        "repaired": false,
+        "state": "SUCCEEDED",
+        "token": 2
+      },
+      "kinds": [
+        "QUEUED",
+        "LEASED",
+        "RUNNING",
+        "OUTBOX_COMMITTED",
+        "CRASH_WINDOW",
+        "LEASE_EXPIRED",
+        "RETRY_WAIT",
+        "EFFECT_RECORDED",
+        "LEASED",
+        "RUNNING",
+        "OUTBOX_REUSED",
+        "SUCCEEDED"
+      ],
+      "tokens": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  "name": "outbox_replay",
+  "seed": 20261206
+}
