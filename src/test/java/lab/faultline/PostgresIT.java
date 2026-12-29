@@ -10,7 +10,8 @@ import org.testcontainers.containers.PostgreSQLContainer;
 class PostgresIT {
   @Test
   void transactionalFailureMatrix() throws Exception {
-    try (var pg = new PostgreSQLContainer<>("postgres:16.14-bookworm@sha256:64154d0babcb1741988719e703419af0382b19953706149f9872fbd0f438efa8")) {
+    // Testcontainers 1.x parses this official Postgres 16.14 image by digest.
+    try (var pg = new PostgreSQLContainer<>("postgres@sha256:64154d0babcb1741988719e703419af0382b19953706149f9872fbd0f438efa8")) {
       pg.start();
       var pb =
           new ProcessBuilder(
